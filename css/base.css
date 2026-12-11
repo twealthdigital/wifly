@@ -32,10 +32,3 @@ body {
 svg {
   display: block;
 }
-
-/* Smooth scrolling everywhere */
-* { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
-
-@media (prefers-reduced-motion: reduce) {
-  * { scroll-behavior: auto; }
-}

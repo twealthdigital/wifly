@@ -70,34 +70,3 @@
     reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches
   };
 })();
-
-/* Mouse wheel scrolling glides instead of jumping. Touch scrolling is already smooth. */
-(function () {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var box = null, target = 0, frame = null;
-
-  function scroller(el) {
-    for (; el && el !== document.documentElement; el = el.parentElement) {
-      if (el.scrollHeight > el.clientHeight && /auto|scroll/.test(getComputedStyle(el).overflowY)) return el;
-    }
-    return null;
-  }
-
-  function glide() {
-    var gap = target - box.scrollTop;
-    if (Math.abs(gap) < 2) { box.scrollTo({ top: target, behavior: "instant" }); frame = null; return; }
-    box.scrollTo({ top: box.scrollTop + Math.sign(gap) * Math.max(1, Math.abs(gap) * 0.14), behavior: "instant" });
-    frame = requestAnimationFrame(glide);
-  }
-
-  window.addEventListener("wheel", function (e) {
-    // Small deltas come from trackpads, which are smooth already
-    if (e.ctrlKey || e.deltaMode !== 0 || Math.abs(e.deltaY) < 50) return;
-    var el = scroller(e.target);
-    if (!el) return;
-    e.preventDefault();
-    if (el !== box || !frame) { box = el; target = el.scrollTop; }
-    target = Math.max(0, Math.min(el.scrollHeight - el.clientHeight, target + e.deltaY));
-    if (!frame) frame = requestAnimationFrame(glide);
-  }, { passive: false });
-})();
