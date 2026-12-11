@@ -45,7 +45,7 @@
 /* White sheet */
 .sheet {
   flex: 0 0 auto;
-  max-height: 82%;
+  max-height: 88%;
   overflow-y: auto;
   background: var(--sheet-bg);
   color: var(--sheet-ink);

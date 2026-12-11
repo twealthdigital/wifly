@@ -1,0 +1,76 @@
+/* Sign up view and the login to sign up switch */
+.view[hidden] {
+  display: none;
+}
+
+.view {
+  transition: opacity 0.16s ease;
+}
+
+.view.out {
+  opacity: 0;
+}
+
+/* The sheet grows or shrinks to the height of the view it shows */
+.sheet.resizing {
+  overflow: hidden;
+  transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Staggered entrance each time the sign up view is shown */
+.stagger {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: rise-in 0.5s ease forwards;
+}
+
+#view-signup .stagger:nth-child(1) { animation-delay: 0.05s; }
+#view-signup .stagger:nth-child(2) { animation-delay: 0.09s; }
+#view-signup .form > :nth-child(1) { animation-delay: 0.13s; }
+#view-signup .form > :nth-child(2) { animation-delay: 0.17s; }
+#view-signup .form > :nth-child(3) { animation-delay: 0.21s; }
+#view-signup .form > :nth-child(4) { animation-delay: 0.25s; }
+#view-signup .form > :nth-child(5) { animation-delay: 0.29s; }
+#view-signup .form > :nth-child(6) { animation-delay: 0.33s; }
+#view-signup .form > :nth-child(7) { animation-delay: 0.37s; }
+#view-signup .switch.stagger { animation-delay: 0.41s; }
+
+.terms {
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.terms .box {
+  flex: none;
+  margin-top: 1px;
+}
+
+#signup-btn {
+  margin-top: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stagger {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .sheet.resizing {
+    transition: none;
+  }
+}
+
+/* Keep the taller sign up form comfortable on shorter phones */
+@media (max-height: 780px) {
+  #view-signup .form { gap: 6px; }
+  #view-signup .field { height: 46px; }
+  #view-signup .subtitle { margin-bottom: 12px; }
+  #view-signup .title { font-size: 23px; }
+  #view-signup .btn { height: 50px; }
+}
+
+/* Returning to login replays its entrance quickly */
+.revisit #view-login .rise {
+  animation-delay: 0.05s !important;
+}
