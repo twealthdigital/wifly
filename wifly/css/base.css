@@ -1,0 +1,39 @@
+/* Base: reset and design tokens shared by every page */
+:root {
+  --bg-top: #151b27;
+  --bg-bottom: #07090d;
+  --tile-top: #1a2130;
+  --tile-mid: #121722;
+  --tile-bottom: #0d1017;
+  --tile-border: #2a3243;
+  --ink: #ffffff;
+  --font-ui: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --app-height: 100dvh;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--bg-bottom);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+body {
+  overflow: hidden;
+}
+
+svg {
+  display: block;
+}

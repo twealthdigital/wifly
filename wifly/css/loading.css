@@ -1,0 +1,79 @@
+/* Loading screen */
+.logo-mount {
+  width: min(84vmin, 620px);
+  aspect-ratio: 1;
+}
+
+.logo-mount svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.tile,
+.wordmark,
+.dot {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Tile enters first */
+.tile {
+  opacity: 0;
+  animation: tile-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+/* Wordmark */
+.wordmark {
+  opacity: 0;
+  animation: fade-up 0.7s ease 0.5s forwards;
+}
+
+/* Signal: base dot first, then the arcs climb one after the other */
+.dot {
+  opacity: 0;
+  animation: dot-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.9s forwards;
+}
+
+.arc {
+  opacity: 0.14;
+  animation: arc-on 0.55s ease forwards;
+}
+
+.arc.a1 { animation-delay: 1.5s; }
+.arc.a2 { animation-delay: 2.0s; }
+.arc.a3 { animation-delay: 2.5s; }
+
+/* Plane is positioned by loading.js */
+.plane {
+  opacity: 0;
+}
+
+/* Reduced motion: show the finished logo at once */
+.reduced .tile,
+.reduced .wordmark,
+.reduced .dot,
+.reduced .arc {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes tile-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dot-in {
+  from { opacity: 0; transform: scale(0.2); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes arc-on {
+  from { opacity: 0.14; }
+  to   { opacity: 1; }
+}
