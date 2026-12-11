@@ -1,7 +1,7 @@
 /* Main: app shell shared by every screen. Mobile first, scales up on desktop. */
 .screen {
   position: fixed;
-  top: var(--vv-top, 0px);
+  top: 0;
   left: 0;
   right: 0;
   height: var(--app-height);

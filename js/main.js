@@ -2,8 +2,9 @@
 (function () {
   var root = document.documentElement;
   var vv = window.visualViewport;
-  var baseHeight = vv ? vv.height : window.innerHeight;
-  var overlayKb = 0; // keyboard height we assume when the browser does not resize for it
+  var baseHeight = window.innerHeight;
+  var shift = 0;        // how far the page is lifted for the keyboard
+  var resetTimer = null;
 
   var touchDevice =
     window.matchMedia("(pointer: coarse)").matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
@@ -14,67 +15,56 @@
     return ok ? el : null;
   }
 
-  // Keep the layout inside the area the keyboard leaves free
-  function syncViewport() {
-    var raw = vv ? vv.height : window.innerHeight;
-    var top = vv ? vv.offsetTop : 0;
-    var typing = !!typingField();
-
-    if (!typing && raw >= baseHeight - 80) baseHeight = raw;
-
-    var shrunk = typing && raw < baseHeight - 120; // the browser resized for the keyboard
-    if (shrunk) overlayKb = 0;
-    if (!typing) overlayKb = 0;
-
-    var height = raw - overlayKb;
-    root.style.setProperty("--app-height", Math.round(height) + "px");
-    root.style.setProperty("--vv-top", Math.round(top) + "px");
-    root.classList.toggle("kb-open", shrunk || overlayKb > 0);
+  // The layout keeps its full height, so the keyboard never squashes it
+  function syncHeight() {
+    if (!typingField()) baseHeight = window.innerHeight;
+    root.style.setProperty("--app-height", Math.round(baseHeight) + "px");
   }
 
-  // Some webviews and simulators draw the keyboard over the page without resizing it
-  function checkOverlay() {
-    var raw = vv ? vv.height : window.innerHeight;
-    if (!typingField() || !touchDevice) return;
-    if (raw < baseHeight - 120) return; // real resize, already handled
-    overlayKb = Math.max(260, Math.round(baseHeight * 0.41));
-    syncViewport();
-    keepFieldVisible();
+  function setShift(px) {
+    shift = Math.max(0, Math.round(px));
+    root.style.setProperty("--kb-shift", shift + "px");
   }
 
-  function keepFieldVisible() {
+  // Where the keyboard starts, in page coordinates
+  function keyboardTop() {
+    var resized = vv && vv.height < baseHeight - 120; // the browser resized for the keyboard
+    if (resized) return vv.offsetTop + vv.height;
+    if (!touchDevice) return baseHeight;
+    return baseHeight - Math.round(baseHeight * 0.4); // overlay keyboards do not report a size
+  }
+
+  // Lift the page just enough that the field being typed in sits above the keyboard
+  function liftForField() {
     var el = typingField();
+    if (!el) return;
+    var field = el.closest(".field");
+    if (!field) return;
+
     var sheet = document.querySelector(".sheet");
-    var field = el && el.closest(".field");
-    if (!field || !sheet) return;
-    var f = field.getBoundingClientRect();
-    var s = sheet.getBoundingClientRect();
-    var visibleTop = Math.max(s.top, 0);
-    var visibleBottom = Math.min(s.bottom, window.innerHeight - overlayKb);
-    var target = visibleTop + (visibleBottom - visibleTop) * 0.4;
-    var delta = f.top + f.height / 2 - target;
-    if (Math.abs(delta) > 4) sheet.scrollBy({ top: delta, behavior: "smooth" });
+    if (sheet) field.scrollIntoView({ block: "nearest", behavior: "instant" });
+
+    var box = field.parentElement.getBoundingClientRect();
+    var bottomWithoutLift = box.bottom + shift;
+    var limit = baseHeight * 0.4;
+    setShift(Math.min(limit, bottomWithoutLift + 14 - keyboardTop()));
   }
 
-  syncViewport();
-  if (vv) {
-    vv.addEventListener("resize", syncViewport);
-    vv.addEventListener("scroll", syncViewport);
-  }
-  window.addEventListener("resize", syncViewport);
-  window.addEventListener("orientationchange", function () {
-    baseHeight = 0;
-    setTimeout(syncViewport, 300);
-  });
+  syncHeight();
+  window.addEventListener("resize", syncHeight);
+  window.addEventListener("orientationchange", function () { setTimeout(syncHeight, 300); });
 
   document.addEventListener("focusin", function () {
-    syncViewport();
-    // Give a real keyboard time to resize the page, then fall back to the overlay estimate
-    setTimeout(checkOverlay, 350);
-    setTimeout(keepFieldVisible, 120);
-    setTimeout(keepFieldVisible, 600);
+    clearTimeout(resetTimer);
+    liftForField();
+    setTimeout(liftForField, 350); // a real keyboard may report its size a moment later
   });
-  document.addEventListener("focusout", function () { setTimeout(syncViewport, 150); });
+
+  document.addEventListener("focusout", function () {
+    resetTimer = setTimeout(function () {
+      if (!typingField()) { setShift(0); syncHeight(); }
+    }, 120);
+  });
 
   window.Wifly = {
     reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches
