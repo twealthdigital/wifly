@@ -1,7 +1,9 @@
 /* Main: app shell shared by every screen. Mobile first, scales up on desktop. */
 .screen {
   position: fixed;
-  inset: 0;
+  top: var(--vv-top, 0px);
+  left: 0;
+  right: 0;
   height: var(--app-height);
   display: flex;
   align-items: center;
