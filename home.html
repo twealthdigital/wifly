@@ -10,7 +10,7 @@
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#4a6cf0">
+  <meta name="theme-color" content="#142c7c">
   <title>wifly | Home</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
@@ -27,16 +27,16 @@
   <div class="page">
     <header class="top">
       <svg class="arcs" viewBox="0 0 200 120" aria-hidden="true"><path d="M20 100a110 110 0 0 1 160 0"/><path d="M45 112a75 75 0 0 1 110 0"/><path d="M70 122a42 42 0 0 1 60 0"/></svg>
-      <p id="greeting">Hello, traveller</p>
+      <p id="greeting">Good day, Fortune</p>
       <h1>Where to next?</h1>
     </header>
 
     <section class="card search" aria-label="Search flights">
       <div class="tabs"><button type="button" class="on">One way</button><button type="button">Round trip</button></div>
       <div class="route">
-        <label><small>From</small><select id="from" aria-label="from"><option value="LOS" data-city="Lagos" selected>LOS</option><option value="ABV" data-city="Abuja">ABV</option><option value="PHC" data-city="Port Harcourt">PHC</option><option value="ENU" data-city="Enugu">ENU</option><option value="KAN" data-city="Kano">KAN</option></select><span id="from-city">Lagos</span></label>
+        <label><small>From</small><select id="from" aria-label="from"><option value="LOS" data-city="Ikeja, LOS" selected>Lagos</option><option value="ABV" data-city="FCT, ABV">Abuja</option><option value="PHC" data-city="Port Harcourt, PHC">Rivers</option><option value="ENU" data-city="Enugu, ENU">Enugu</option><option value="KAN" data-city="Kano, KAN">Kano</option><option value="BNI" data-city="Benin, BNI">Edo</option><option value="ABB" data-city="Asaba, ABB">Delta</option></select><span id="from-city">Ikeja, LOS</span></label>
         <button type="button" id="swap" aria-label="Swap cities"><svg viewBox="-180 -180 360 360"><path fill="currentColor" d="M0-172C14-172 22-150 22-120V-28L134 60Q140 66 135 78L22 38V112L68 146Q72 152 66 162L14 140Q8 175 0 178Q-8 175-14 140L-66 162Q-72 152-68 146L-22 112V38L-135 78Q-140 66-134 60L-22-28V-120C-22-150-14-172 0-172Z"/></svg></button>
-        <label class="end"><small>To</small><select id="to" aria-label="to"><option value="LOS" data-city="Lagos">LOS</option><option value="ABV" data-city="Abuja" selected>ABV</option><option value="PHC" data-city="Port Harcourt">PHC</option><option value="ENU" data-city="Enugu">ENU</option><option value="KAN" data-city="Kano">KAN</option></select><span id="to-city">Abuja</span></label>
+        <label class="end"><small>To</small><select id="to" aria-label="to"><option value="LOS" data-city="Ikeja, LOS">Lagos</option><option value="ABV" data-city="FCT, ABV" selected>Abuja</option><option value="PHC" data-city="Port Harcourt, PHC">Rivers</option><option value="ENU" data-city="Enugu, ENU">Enugu</option><option value="KAN" data-city="Kano, KAN">Kano</option><option value="BNI" data-city="Benin, BNI">Edo</option><option value="ABB" data-city="Asaba, ABB">Delta</option></select><span id="to-city">FCT, ABV</span></label>
       </div>
       <div class="grid">
         <label><small>Departure</small><input type="date" id="depart"></label>
@@ -50,13 +50,13 @@
     <h2>Popular routes</h2>
     <div class="rail">
       <button class="ticket" type="button" data-from="LOS" data-to="ABV">
-  <span class="leg"><span><b>LOS</b><small>Lagos</small></span><i><svg viewBox="-180 -180 360 360"><path fill="currentColor" d="M0-172C14-172 22-150 22-120V-28L134 60Q140 66 135 78L22 38V112L68 146Q72 152 66 162L14 140Q8 175 0 178Q-8 175-14 140L-66 162Q-72 152-68 146L-22 112V38L-135 78Q-140 66-134 60L-22-28V-120C-22-150-14-172 0-172Z"/></svg></i><span><b>ABV</b><small>Abuja</small></span></span>
+  <span class="leg"><span><b>Lagos</b><small>LOS</small></span><i><svg viewBox="-180 -180 360 360"><path fill="currentColor" d="M0-172C14-172 22-150 22-120V-28L134 60Q140 66 135 78L22 38V112L68 146Q72 152 66 162L14 140Q8 175 0 178Q-8 175-14 140L-66 162Q-72 152-68 146L-22 112V38L-135 78Q-140 66-134 60L-22-28V-120C-22-150-14-172 0-172Z"/></svg></i><span><b>Abuja</b><small>ABV</small></span></span>
   <span class="stub"><small>1h 15m</small><strong>from ₦98,000</strong></span></button>
       <button class="ticket" type="button" data-from="ABV" data-to="PHC">
-  <span class="leg"><span><b>ABV</b><small>Abuja</small></span><i><svg viewBox="-180 -180 360 360"><path fill="currentColor" d="M0-172C14-172 22-150 22-120V-28L134 60Q140 66 135 78L22 38V112L68 146Q72 152 66 162L14 140Q8 175 0 178Q-8 175-14 140L-66 162Q-72 152-68 146L-22 112V38L-135 78Q-140 66-134 60L-22-28V-120C-22-150-14-172 0-172Z"/></svg></i><span><b>PHC</b><small>Port Harcourt</small></span></span>
+  <span class="leg"><span><b>Abuja</b><small>ABV</small></span><i><svg viewBox="-180 -180 360 360"><path fill="currentColor" d="M0-172C14-172 22-150 22-120V-28L134 60Q140 66 135 78L22 38V112L68 146Q72 152 66 162L14 140Q8 175 0 178Q-8 175-14 140L-66 162Q-72 152-68 146L-22 112V38L-135 78Q-140 66-134 60L-22-28V-120C-22-150-14-172 0-172Z"/></svg></i><span><b>Rivers</b><small>PHC</small></span></span>
   <span class="stub"><small>1h 10m</small><strong>from ₦105,000</strong></span></button>
       <button class="ticket" type="button" data-from="ENU" data-to="LOS">
-  <span class="leg"><span><b>ENU</b><small>Enugu</small></span><i><svg viewBox="-180 -180 360 360"><path fill="currentColor" d="M0-172C14-172 22-150 22-120V-28L134 60Q140 66 135 78L22 38V112L68 146Q72 152 66 162L14 140Q8 175 0 178Q-8 175-14 140L-66 162Q-72 152-68 146L-22 112V38L-135 78Q-140 66-134 60L-22-28V-120C-22-150-14-172 0-172Z"/></svg></i><span><b>LOS</b><small>Lagos</small></span></span>
+  <span class="leg"><span><b>Enugu</b><small>ENU</small></span><i><svg viewBox="-180 -180 360 360"><path fill="currentColor" d="M0-172C14-172 22-150 22-120V-28L134 60Q140 66 135 78L22 38V112L68 146Q72 152 66 162L14 140Q8 175 0 178Q-8 175-14 140L-66 162Q-72 152-68 146L-22 112V38L-135 78Q-140 66-134 60L-22-28V-120C-22-150-14-172 0-172Z"/></svg></i><span><b>Lagos</b><small>LOS</small></span></span>
   <span class="stub"><small>1h 05m</small><strong>from ₦92,000</strong></span></button>
     </div>
   </div>

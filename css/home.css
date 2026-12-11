@@ -6,19 +6,20 @@ html, body { background: #f2f4fa; }
 .home button, .home select, .home input { font: inherit; color: inherit; }
 .home button { cursor: pointer; border: 0; background: none; }
 
-.top { position: relative; overflow: hidden; padding: calc(max(env(safe-area-inset-top), 36px) + 44px) 24px 132px; background: linear-gradient(170deg, #4a6cf0 0%, #3b5bdb 50%, #2a43ad 100%); color: #fff; border-radius: 0 0 40px 40px; }
+.top { position: relative; overflow: hidden; padding: calc(max(env(safe-area-inset-top), 36px) + 44px) 24px 132px; background: linear-gradient(170deg, #142c7c 0%, #0f2266 55%, #0a1a50 100%); color: #fff; border-radius: 0 0 40px 40px; }
 .top p { font-size: 15px; font-weight: 500; opacity: .92; }
 .top h1 { font-size: 30px; letter-spacing: -.6px; margin-top: 4px; }
 .arcs { position: absolute; right: -30px; top: 48px; width: 240px; fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; opacity: .18; }
 
-.card { position: relative; margin: -60px 16px 0; padding: 14px; background: #fff; border-radius: 26px; box-shadow: 0 16px 40px rgba(10,22,51,.14); }
+.card { position: relative; margin: -100px 16px 0; padding: 14px; background: #fff; border-radius: 26px; box-shadow: 0 16px 40px rgba(10,22,51,.14); }
 .tabs { display: flex; padding: 4px; background: #f2f4fa; border-radius: 14px; }
 .home .tabs button { flex: 1; padding: 9px; border-radius: 11px; font-size: 13.5px; font-weight: 600; }
 .home .tabs .on { background: var(--navy); color: #fff; }
 .route { display: flex; align-items: center; justify-content: space-between; padding: 18px 8px; }
 .route label { display: grid; width: 38%; }
 .route .end { text-align: right; justify-items: end; }
-.route select { appearance: none; border: 0; background: none; font-size: 34px; font-weight: 700; }
+.route select { appearance: none; border: 0; background: none; font-size: 26px; font-weight: 700; width: 100%; }
+.route .end select { text-align: right; text-align-last: right; }
 .route span, .home small { font-size: 12px; color: var(--muted); }
 .home #swap { width: 48px; height: 48px; border-radius: 50%; background: var(--blue); color: #fff; padding: 11px; transform: rotate(90deg); transition: transform .5s ease; }
 .home #swap.flip { transform: rotate(270deg); }

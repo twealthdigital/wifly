@@ -4,9 +4,6 @@
   var home = $("home"), from = $("from"), to = $("to"), swap = $("swap"), timer;
   requestAnimationFrame(function () { home.classList.add("ready"); });
 
-  var hour = new Date().getHours();
-  $("greeting").textContent = (hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening") + ", traveller";
-
   function toast(text) {
     clearTimeout(timer);
     $("toast").textContent = text;
