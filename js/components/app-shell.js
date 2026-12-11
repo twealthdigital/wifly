@@ -223,21 +223,66 @@
   function closeSheet() { if (mainSheet) mainSheet.close(); }
 
   // Receipt: wifi loader with the plane circling, then a shorter sheet on top
-  var lastTrip, loader;
+  var lastTrip, loader, flying;
+
+  // Same logo and flight as the splash screen, but the plane carries on round the back
+  function flyPlane(box) {
+    var plane = box.querySelector("#plane"), cut = box.querySelector("#cut-use"), arcs = box.querySelector("#arcs");
+    var IN = [[350, 432], [255, 560], [500, 560], [655, 405]];   // behind, under, up to the front
+    var OUT = [[655, 405], [785, 266], [445, 304], [350, 432]];  // on past the front, back round behind
+    var T_IN = 1500, T_OUT = 1200, start = null;
+
+    function point(c, t, k) {
+      var u = 1 - t;
+      return u * u * u * c[0][k] + 3 * u * u * t * c[1][k] + 3 * u * t * t * c[2][k] + t * t * t * c[3][k];
+    }
+    function slope(c, t, k) {
+      var u = 1 - t;
+      return 3 * u * u * (c[1][k] - c[0][k]) + 6 * u * t * (c[2][k] - c[1][k]) + 3 * t * t * (c[3][k] - c[2][k]);
+    }
+    function frame(now) {
+      if (start === null) start = now;
+      var ms = (now - start) % (T_IN + T_OUT), going = ms < T_IN;
+      var c = going ? IN : OUT, t = going ? ms / T_IN : (ms - T_IN) / T_OUT;
+      var front = going ? t >= 0.45 : t < 0.35;
+      var scale = going ? 0.14 + 0.81 * Math.pow(t, 1.35) : 0.95 - 0.81 * t;
+      var rot = Math.atan2(slope(c, t, 0), -slope(c, t, 1)) * 180 / Math.PI;
+      var tf = "translate(" + point(c, t, 0) + " " + point(c, t, 1) + ") rotate(" + rot + ") scale(" + scale + ")";
+      plane.setAttribute("transform", tf);
+      cut.setAttribute("transform", tf);
+      cut.setAttribute("opacity", front ? "1" : "0");
+      if (front && arcs.nextElementSibling !== plane) arcs.after(plane);
+      if (!front && plane.nextElementSibling !== arcs) arcs.before(plane);
+      plane.style.opacity = 1;
+      flying = requestAnimationFrame(frame);
+    }
+    flying = requestAnimationFrame(frame);
+  }
+
+  // Receipt: splash style loader, then the shorter sheet on top
   function getReceipt() {
     if (!loader) {
-      loader = document.createElement("div"); loader.className = "rc-load";
-      loader.innerHTML = '<div class="rc-stage"><svg class="rc-wifi" viewBox="0 0 100 100"><path d="M14 46a52 52 0 0 1 72 0M26 58a35 35 0 0 1 48 0M38 70a18 18 0 0 1 24 0"/><circle cx="50" cy="80" r="6"/></svg>' +
-        '<div class="rc-orbit"><svg viewBox="-180 -180 360 360"><path d="M0 -172C14 -172 22 -150 22 -120L22 -28 134 60Q140 66 135 78L22 38 22 112 68 146Q72 152 66 162L14 140Q8 175 0 178-8 175-14 140L-66 162Q-72 152-68 146L-22 112-22 38-135 78Q-140 66-134 60L-22-28-22-120C-22-150-14-172 0-172Z"/></svg></div></div><p>Generating receipt…</p>';
+      loader = document.createElement("div");
+      loader.className = "rc-load";
       home.appendChild(loader);
     }
+    var logo = window.WiflyLogo.markup()
+      .replace(/class="arc /g, 'class="rc-arc ').replace('class="dot"', 'class="rc-dot"')
+      .replace('class="wordmark"', 'class="rc-word"').replace('class="plane"', 'class="rc-plane"');
+    loader.innerHTML = '<div class="rc-logo">' + logo + '</div><p>Generating receipt…</p>';
     loader.classList.remove("out"); loader.classList.add("on");
+    var wait = setTimeout(function () { flyPlane(loader); }, 1300);
     setTimeout(function () {
       loader.classList.add("out");
       receiptSheet = receiptSheet || makeSheet("short");
       receiptSheet.open("Receipt", receiptHtml());
-      setTimeout(function () { loader.classList.remove("on", "out"); }, 350);
-    }, 2600);
+      setTimeout(function () {
+        cancelAnimationFrame(flying);
+        clearTimeout(wait);
+        loader.classList.remove("on", "out");
+        loader.innerHTML = "";
+      }, 350);
+    }, 4400);
   }
   function receiptHtml() {
     var r = lastTrip[0], day = lastTrip[1], trip = lastTrip[2], x = lastTrip[3] || {};
