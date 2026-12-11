@@ -96,3 +96,28 @@ html, body { background: #f2f4fa; }
 .extra { display: flex; justify-content: space-between; align-items: end; margin-top: 10px; font-size: 13px; }
 .extra strong { font-size: 18px; }
 @media (prefers-reduced-motion: reduce) { .arc .fill, .home .go { transition: none; } }
+
+/* Dropdowns unroll smoothly */
+.menu { transform-origin: top; transition: max-height .35s cubic-bezier(.22,1,.36,1), opacity .25s, transform .35s cubic-bezier(.22,1,.36,1), padding .35s, visibility 0s; }
+.menu[hidden] { display: block; visibility: hidden; max-height: 0; padding-top: 0; padding-bottom: 0; overflow: hidden; opacity: 0; transform: translateY(-8px) scaleY(.92); transition: max-height .25s, opacity .2s, transform .25s, padding .25s, visibility 0s .25s; }
+
+/* Navy wash that grows from the hero down the page while scrolling */
+.page { position: relative; z-index: 1; }
+.wash { position: absolute; top: 0; left: 0; right: 0; height: 0; opacity: 0; pointer-events: none; background: linear-gradient(rgba(20,44,124,.98) 0%, rgba(15,34,102,.9) 55%, rgba(10,26,80,0) 100%); }
+.home h2 { transition: color .3s; }
+.home.washed h2 { color: #fff; }
+.flight { border: 1px solid rgba(255,255,255,.16); }
+
+/* Navy dock with a white pill that slides to the pressed tab */
+.dock, .toast { z-index: 2; }
+.home .dock { background: #0f2266; border: 1px solid rgba(255,255,255,.16); }
+.dock::before { content: ""; position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 12px) / 4); border-radius: 999px; background: #fff; transform: translateX(calc(var(--tab, 0) * 100%)); transition: transform .4s cubic-bezier(.22,1,.36,1); }
+.home .dock button { position: relative; transition: color .3s; }
+.home .dock .on { background: none; color: #0f2266; }
+
+/* Copy button swaps its text for "Copied" in place */
+.copy span { display: flex; align-items: center; gap: 6px; transition: opacity .18s, transform .18s; }
+.copy.swap span { opacity: 0; transform: translateY(6px); }
+.home .copy.done { color: #8ff0b8; }
+.copy { justify-content: flex-end; min-width: 100px; }
+@media (prefers-reduced-motion: reduce) { .menu, .dock::before { transition: none; } }

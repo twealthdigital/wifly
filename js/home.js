@@ -93,7 +93,7 @@
       '<div class="times"><div><small>' + r[1] + " (" + r[0] + ')</small><b>' + r[2] + '</b><small>' + day + '</small></div>' +
       '<div class="arc"><svg viewBox="0 0 120 44" aria-hidden="true"><path d="' + curve + '"/><path class="fill" pathLength="100" d="' + curve + '"/></svg><small>' + r[6] + '</small></div>' +
       '<div><small>' + r[4] + " (" + r[3] + ')</small><b>' + r[5] + '</b><small>' + day + '</small></div></div>' +
-      '<div class="info"><span class="airline"><i>' + r[8] + '</i>' + r[7] + '</span><button type="button" class="copy" aria-label="Copy flight number">' + r[9] + copyIcon + '</button></div>' +
+      '<div class="info"><span class="airline"><i>' + r[8] + '</i>' + r[7] + '</span><button type="button" class="copy" aria-label="Copy flight number"><span>' + r[9] + copyIcon + '</span></button></div>' +
       '<div class="extra"><small>Non-stop · Economy · ' + r[11] + '</small><span><small>from</small><strong>' + r[10] + '</strong></span></div></article>';
   }).join("");
 
@@ -112,11 +112,23 @@
     }
     card.addEventListener("click", pick);
     card.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target === card) pick(); });
-    card.querySelector(".copy").addEventListener("click", function (e) {
+    var copy = card.querySelector(".copy"), label = copy.firstChild;
+    var original = label.innerHTML, code = label.textContent, back;
+    function swapTo(html, done) {
+      copy.classList.add("swap");
+      setTimeout(function () {
+        label.innerHTML = html;
+        copy.classList.toggle("done", done);
+        copy.classList.remove("swap");
+      }, 180);
+    }
+    copy.addEventListener("click", function (e) {
       e.stopPropagation();
-      var code = e.currentTarget.textContent;
-      if (!navigator.clipboard) return toast("Copy is not available here");
-      navigator.clipboard.writeText(code).then(function () { toast(code + " copied"); }, function () { toast("Could not copy"); });
+      clearTimeout(back);
+      copyText(code).then(function (ok) {
+        swapTo(ok ? "Copied \u2713" : "Not copied", ok);
+        back = setTimeout(function () { swapTo(original, false); }, 1600);
+      });
     });
   });
 
@@ -132,7 +144,40 @@
       toast("Flight results are coming next");
     }, 2000);
   });
-  document.querySelectorAll(".dock button:not(.on)").forEach(function (b) {
-    b.addEventListener("click", function () { toast(b.textContent + " is coming soon"); });
+  // Dock: the white pill slides to the pressed tab
+  var dock = document.querySelector(".dock");
+  var tabs = dock.querySelectorAll("button");
+  tabs.forEach(function (b, i) {
+    b.addEventListener("click", function () {
+      dock.style.setProperty("--tab", i);
+      tabs.forEach(function (t) { t.classList.toggle("on", t === b); });
+      if (i > 0) toast(b.textContent + " is coming soon");
+    });
   });
+
+  // The navy hero stretches down over the page as you scroll
+  var page = document.querySelector(".page"), wash = $("wash"), hero = document.querySelector(".top");
+  page.addEventListener("scroll", function () {
+    var p = Math.min(1, page.scrollTop / Math.max(1, Math.min(300, page.scrollHeight - page.clientHeight)));
+    var from = hero.offsetHeight, to = page.clientHeight * 1.35;
+    wash.style.height = from + (to - from) * p + "px";
+    wash.style.opacity = Math.min(1, p * 2.5);
+    home.classList.toggle("washed", p > 0.45);
+  }, { passive: true });
+
+  // Clipboard, with a fallback for previews that block the modern API
+  function copyText(text) {
+    function fallback() {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.readOnly = true;
+      document.body.appendChild(area);
+      area.select();
+      var ok = document.execCommand("copy");
+      area.remove();
+      return ok;
+    }
+    if (!navigator.clipboard) return Promise.resolve(fallback());
+    return navigator.clipboard.writeText(text).then(function () { return true; }, fallback);
+  }
 })();
