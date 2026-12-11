@@ -10,13 +10,13 @@
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#0a1633">
   <title>wifly | Home</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/main.css">
@@ -24,8 +24,47 @@
 </head>
 <body class="light">
   <main class="screen home" id="home">
-    <h1 class="welcome">Welcome</h1>
-  </main>
+  <div class="page">
+    <header class="top">
+      <svg class="arcs" viewBox="0 0 200 120" aria-hidden="true"><path d="M20 100a110 110 0 0 1 160 0"/><path d="M45 112a75 75 0 0 1 110 0"/><path d="M70 122a42 42 0 0 1 60 0"/></svg>
+      <p id="greeting">Hello, traveller</p>
+      <h1>Where to next?</h1>
+    </header>
+
+    <section class="card search" aria-label="Search flights">
+      <div class="tabs"><button type="button" class="on">One way</button><button type="button">Round trip</button></div>
+      <div class="route">
+        <label><small>From</small><select id="from" aria-label="from"><option value="LOS" data-city="Lagos" selected>LOS</option><option value="ABV" data-city="Abuja">ABV</option><option value="PHC" data-city="Port Harcourt">PHC</option><option value="ENU" data-city="Enugu">ENU</option><option value="KAN" data-city="Kano">KAN</option></select><span id="from-city">Lagos</span></label>
+        <button type="button" id="swap" aria-label="Swap cities"><svg viewBox="-180 -180 360 360"><path fill="currentColor" d="M0-172C14-172 22-150 22-120V-28L134 60Q140 66 135 78L22 38V112L68 146Q72 152 66 162L14 140Q8 175 0 178Q-8 175-14 140L-66 162Q-72 152-68 146L-22 112V38L-135 78Q-140 66-134 60L-22-28V-120C-22-150-14-172 0-172Z"/></svg></button>
+        <label class="end"><small>To</small><select id="to" aria-label="to"><option value="LOS" data-city="Lagos">LOS</option><option value="ABV" data-city="Abuja" selected>ABV</option><option value="PHC" data-city="Port Harcourt">PHC</option><option value="ENU" data-city="Enugu">ENU</option><option value="KAN" data-city="Kano">KAN</option></select><span id="to-city">Abuja</span></label>
+      </div>
+      <div class="grid">
+        <label><small>Departure</small><input type="date" id="depart"></label>
+        <label id="return-box" hidden><small>Return</small><input type="date" id="return"></label>
+        <label><small>Passengers</small><select><option>1 adult</option><option>2 adults</option><option>3 adults</option><option>4 adults</option></select></label>
+        <label><small>Class</small><select><option>Economy</option><option>Business</option><option>First</option></select></label>
+      </div>
+      <button type="button" class="go" id="go">Search flights</button>
+    </section>
+
+    <h2>Popular routes</h2>
+    <div class="rail">
+      <button class="ticket" type="button" data-from="LOS" data-to="ABV">
+  <span class="leg"><span><b>LOS</b><small>Lagos</small></span><i><svg viewBox="-180 -180 360 360"><path fill="currentColor" d="M0-172C14-172 22-150 22-120V-28L134 60Q140 66 135 78L22 38V112L68 146Q72 152 66 162L14 140Q8 175 0 178Q-8 175-14 140L-66 162Q-72 152-68 146L-22 112V38L-135 78Q-140 66-134 60L-22-28V-120C-22-150-14-172 0-172Z"/></svg></i><span><b>ABV</b><small>Abuja</small></span></span>
+  <span class="stub"><small>1h 15m</small><strong>from ₦98,000</strong></span></button>
+      <button class="ticket" type="button" data-from="ABV" data-to="PHC">
+  <span class="leg"><span><b>ABV</b><small>Abuja</small></span><i><svg viewBox="-180 -180 360 360"><path fill="currentColor" d="M0-172C14-172 22-150 22-120V-28L134 60Q140 66 135 78L22 38V112L68 146Q72 152 66 162L14 140Q8 175 0 178Q-8 175-14 140L-66 162Q-72 152-68 146L-22 112V38L-135 78Q-140 66-134 60L-22-28V-120C-22-150-14-172 0-172Z"/></svg></i><span><b>PHC</b><small>Port Harcourt</small></span></span>
+  <span class="stub"><small>1h 10m</small><strong>from ₦105,000</strong></span></button>
+      <button class="ticket" type="button" data-from="ENU" data-to="LOS">
+  <span class="leg"><span><b>ENU</b><small>Enugu</small></span><i><svg viewBox="-180 -180 360 360"><path fill="currentColor" d="M0-172C14-172 22-150 22-120V-28L134 60Q140 66 135 78L22 38V112L68 146Q72 152 66 162L14 140Q8 175 0 178Q-8 175-14 140L-66 162Q-72 152-68 146L-22 112V38L-135 78Q-140 66-134 60L-22-28V-120C-22-150-14-172 0-172Z"/></svg></i><span><b>LOS</b><small>Lagos</small></span></span>
+  <span class="stub"><small>1h 05m</small><strong>from ₦92,000</strong></span></button>
+    </div>
+  </div>
+  <p class="toast" id="toast" role="status"></p>
+  <nav class="dock" aria-label="Main">
+    <button type="button" class="on">Home</button><button type="button">Trips</button><button type="button">Status</button><button type="button">Profile</button>
+  </nav>
+</main>
 
   <script src="js/main.js"></script>
   <script src="js/home.js"></script>
