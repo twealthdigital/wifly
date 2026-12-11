@@ -1,11 +1,6 @@
 /* Base: reset and design tokens shared by every page */
 :root {
-  --bg-top: #151b27;
-  --bg-bottom: #07090d;
-  --tile-top: #1a2130;
-  --tile-mid: #121722;
-  --tile-bottom: #0d1017;
-  --tile-border: #2a3243;
+  --navy: #0a1633;
   --ink: #ffffff;
   --font-ui: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
   --app-height: 100dvh;
@@ -22,7 +17,7 @@
 html,
 body {
   height: 100%;
-  background: var(--bg-bottom);
+  background: var(--navy);
   color: var(--ink);
   font-family: var(--font-ui);
   -webkit-font-smoothing: antialiased;
