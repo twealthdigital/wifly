@@ -110,10 +110,10 @@ html, body { background: #f2f4fa; }
 
 /* Navy dock with a white pill that slides to the pressed tab */
 .dock, .toast { z-index: 2; }
-.home .dock { background: #0f2266; border: 1px solid rgba(255,255,255,.16); }
+.home .dock { background: var(--navy); border: 1px solid rgba(255,255,255,.16); }
 .dock::before { content: ""; position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 12px) / 4); border-radius: 999px; background: #fff; transform: translateX(calc(var(--tab, 0) * 100%)); transition: transform .4s cubic-bezier(.22,1,.36,1); }
 .home .dock button { position: relative; transition: color .3s; }
-.home .dock .on { background: none; color: #0f2266; }
+.home .dock .on { background: none; color: var(--navy); }
 
 /* Copy button swaps its text for "Copied" in place */
 .copy span { display: flex; align-items: center; gap: 6px; transition: opacity .18s, transform .18s; }
