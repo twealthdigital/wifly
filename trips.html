@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- A refresh starts the app again from the loading page -->
+  <script>
+    (function () {
+      var nav = performance.getEntriesByType("navigation")[0];
+      if (nav && nav.type === "reload") location.replace("index.html");
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142c7c">
+  <title>wifly | Trips</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body class="light">
+  <main class="screen home" id="home">
+  <div class="wash" id="wash" aria-hidden="true"></div>
+  <div class="page">
+    <header class="top">
+      <svg class="arcs" viewBox="0 0 200 120" aria-hidden="true"><path d="M20 100a110 110 0 0 1 160 0"/><path d="M45 112a75 75 0 0 1 110 0"/><path d="M70 122a42 42 0 0 1 60 0"/></svg>
+      <p>Fortune’s journeys</p>
+      <h1>Your trips</h1>
+    </header>
+
+    <div class="card">
+      <div class="tabs"><button type="button" class="on">Trips</button><button type="button">Routes</button></div>
+    </div>
+
+    <section class="flights list" id="list-trips" aria-label="Trips"></section>
+    <section class="flights list" id="list-routes" aria-label="Routes" hidden></section>
+  </div>
+  <p class="toast" id="toast" role="status"></p>
+  <nav class="dock" data-page="1" aria-label="Main">
+    <button type="button">Home</button><button type="button" class="on">Trips</button><button type="button">Status</button><button type="button">Profile</button>
+  </nav>
+</main>
+
+  <script src="js/main.js"></script>
+  <script src="js/components/app-shell.js"></script>
+  <script src="js/trips.js"></script>
+</body>
+</html>

@@ -141,3 +141,17 @@ html, body { background: #f2f4fa; }
 .home .services button:active { transform: scale(.94); }
 .services span { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 18px; background: #f2f4fa; }
 .services svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Trips page */
+.list { margin-top: 18px; }
+.list[hidden] { display: none; }
+.list { animation: list-in .35s ease; }
+@keyframes list-in { from { opacity: 0; transform: translateY(10px); } }
+.trip { display: grid; gap: 0; }
+.trip .flight { position: relative; z-index: 1; cursor: default; }
+.details { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: -22px 8px 0; padding: 38px 16px 16px; background: #fff; color: var(--navy); border-radius: 0 0 24px 24px; box-shadow: 0 14px 34px rgba(10,22,51,.16); }
+.details > :nth-child(even) { text-align: right; justify-self: end; }
+.details b { display: block; font-size: 17px; }
+.home .details .copy { color: var(--navy); justify-content: flex-start; font-size: 17px; padding: 0; }
+.home .details .copy.done { color: #14804a; }
+.status { display: inline-block; margin-top: 12px; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.12); font-size: 12px; font-weight: 600; }
