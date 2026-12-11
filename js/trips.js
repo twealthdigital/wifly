@@ -3,15 +3,14 @@
   function $(id) { return document.getElementById(id); }
   var app = window.WiflyApp;
 
-  function status(text) { return '<span class="status">' + text + '</span>'; }
   function detail(label, value) { return '<div><small>' + label + '</small><b>' + value + '</b></div>'; }
 
   $("list-trips").innerHTML =
-    '<div class="trip">' + app.card(app.routes[0], app.day(3), status("Upcoming · in 3 days")) +
+    '<div class="trip">' + app.card(app.routes[0], app.day(3), { label: "Upcoming", seat: "14C" }) +
       '<div class="details">' + detail("Departure", "Terminal 2") + detail("Gate", "B4") +
-      '<div><small>Booking code</small>' + app.copyButton("WF7K2Q", "Copy booking code") + '</div>' + detail("Seat", "14C (Aisle)") +
+      '<div><small>Booking code</small>' + app.copyButton("WF7K2Q", "Copy booking code") + '</div>' + detail("Boarding", "6:55 AM") +
       '</div></div>' +
-    app.card(app.routes[2], app.day(-20), status("Completed"));
+    app.card(app.routes[2], app.day(-20), { label: "Flown", seat: "8A" });
   $("list-routes").innerHTML = app.routes.map(function (r) { return app.card(r, app.day(0)); }).join("");
   app.wireCards();
 

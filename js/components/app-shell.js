@@ -21,15 +21,39 @@
     return '<button type="button" class="copy" data-copy="' + text + '" aria-label="' + label + '"><span>' + text + copyIcon + '</span></button>';
   }
 
-  function card(r, day, foot) {
-    var curve = "M6 40Q60 -6 114 40";
+  // Decorative bars drawn from the flight number
+  function barcode(text) {
+    var x = 0, bars = "";
+    (text + text + text).replace(/ /g, "").split("").forEach(function (ch) {
+      var n = ch.charCodeAt(0), w = 1 + (n % 3);
+      bars += '<rect x="' + x + '" width="' + w + '" height="40"/>';
+      x += w + 1 + ((n >> 2) % 2);
+    });
+    return '<svg class="bars" viewBox="0 0 ' + x + ' 40" preserveAspectRatio="none" aria-hidden="true">' + bars + '</svg>';
+  }
+
+  var planeIcon = '<svg viewBox="-180 -180 360 360" aria-hidden="true"><path d="M0-172C14-172 22-150 22-120V-28L134 60Q140 66 135 78L22 38V112L68 146Q72 152 66 162L14 140Q8 175 0 178Q-8 175-14 140L-66 162Q-72 152-68 146L-22 112V38L-135 78Q-140 66-134 60L-22-28V-120C-22-150-14-172 0-172Z"/></svg>';
+
+  function clock(t) {
+    var h = Number(t.slice(0, 2));
+    return (h % 12 || 12) + t.slice(2) + (h < 12 ? " AM" : " PM");
+  }
+
+  // A boarding pass: main ticket and a stub. Pass trip = {label, seat} for booked flights
+  function card(r, day, trip) {
+    function cell(label, value) { return '<div><small>' + label + '</small>' + value + '</div>'; }
     return '<article class="flight" tabindex="0">' +
-      '<div class="times"><div><small>' + r[1] + " (" + r[0] + ')</small><b>' + r[2] + '</b><small>' + day + '</small></div>' +
-      '<div class="arc"><svg viewBox="0 0 120 44" aria-hidden="true"><path d="' + curve + '"/><path class="fill" pathLength="100" d="' + curve + '"/></svg><small>' + r[6] + '</small></div>' +
-      '<div><small>' + r[4] + " (" + r[3] + ')</small><b>' + r[5] + '</b><small>' + day + '</small></div></div>' +
-      '<div class="info"><span class="airline"><i>' + r[8] + '</i>' + r[7] + '</span>' + copyButton(r[9], "Copy flight number") + '</div>' +
-      (foot || '<div class="extra"><small>Non-stop · Economy · ' + r[11] + '</small><span><small>from</small><strong>' + r[10] + '</strong></span></div>') +
-      '</article>';
+      '<div class="main"><div class="band">' + r[7] + '<span>Non-stop</span></div>' +
+      '<div class="body">' +
+      '<div><small>FROM</small><b>' + r[0] + '</b><small>' + r[1] + '</small><time>' + clock(r[2]) + '</time></div>' +
+      '<div class="path"><small>' + r[6] + '</small><div class="line"><i></i>' + planeIcon + '</div></div>' +
+      '<div><small>TO</small><b>' + r[3] + '</b><small>' + r[4] + '</small><time>' + clock(r[5]) + '</time></div></div>' +
+      '<div class="meta">' + cell("FLIGHT", copyButton(r[9], "Copy flight number")) + cell("CLASS", "<strong>Economy</strong>") +
+      cell(trip ? "SEAT" : "SEATS", "<strong>" + (trip ? trip.seat : "9 left") + "</strong>") + '</div></div>' +
+      '<div class="stub"><div class="band">' + day.replace(",", "").toUpperCase() + '</div><div class="side">' +
+      (trip ? '<small>STATUS</small><strong>' + trip.label + '</strong>'
+            : '<small>FROM</small><strong>' + r[10].replace(",000", "k") + '</strong><small>per person</small>') +
+      barcode(r[9]) + '</div></div></article>';
   }
 
   function toast(text) {
