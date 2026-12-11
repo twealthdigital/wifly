@@ -129,12 +129,7 @@
       btn.classList.add("loading");
       btn.disabled = true;
 
-      // TODO: replace with the real backend call
-      setTimeout(function () {
-        btn.classList.remove("loading");
-        btn.disabled = false;
-        note.textContent = "Backend not connected yet.";
-      }, 1200);
+      setTimeout(window.WiflyTransition.start, 600);
     });
   }
 })();

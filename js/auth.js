@@ -23,46 +23,20 @@
     toggle.setAttribute("aria-label", show ? "Hide password" : "Show password");
   });
 
-  function setError(input, box, message) {
-    input.closest(".field").classList.toggle("invalid", !!message);
-    box.textContent = message || "";
+  // Any details sign you in for now. A short spinner, then the welcome scene.
+  function signIn() {
+    loginBtn.classList.add("loading");
+    loginBtn.disabled = true;
+    setTimeout(window.WiflyTransition.start, 600);
   }
-
-  function validate() {
-    var ok = true;
-    var mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim());
-    setError(email, emailError, mailOk ? "" : "Enter a valid email address.");
-    if (!mailOk) ok = false;
-
-    var passOk = password.value.length >= 6;
-    setError(password, passwordError, passOk ? "" : "Password must be at least 6 characters.");
-    if (!passOk) ok = false;
-
-    return ok;
-  }
-
-  email.addEventListener("input", function () { setError(email, emailError, ""); });
-  password.addEventListener("input", function () { setError(password, passwordError, ""); });
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     note.textContent = "";
-    if (!validate()) return;
-
-    loginBtn.classList.add("loading");
-    loginBtn.disabled = true;
-
-    // TODO: replace with the real backend call
-    setTimeout(function () {
-      loginBtn.classList.remove("loading");
-      loginBtn.disabled = false;
-      note.textContent = "Backend not connected yet.";
-    }, 1200);
+    signIn();
   });
 
-  document.getElementById("google-btn").addEventListener("click", function () {
-    note.textContent = "Google sign in is not connected yet.";
-  });
+  document.getElementById("google-btn").addEventListener("click", signIn);
 
   // Placeholder links until those pages exist
   document.querySelectorAll('a[href="#"]').forEach(function (a) {

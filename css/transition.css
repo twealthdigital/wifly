@@ -1,0 +1,44 @@
+/* Post login scene: white veil, wifi zoom, plane flying the bars, fade to home */
+.portal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0);
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+  transition: background 0.6s ease, backdrop-filter 0.6s ease, -webkit-backdrop-filter 0.6s ease;
+}
+
+.portal.on {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.portal svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#portal-world {
+  opacity: 0;
+  transition: opacity 0.5s ease 0.1s;
+}
+
+.portal.on #portal-world {
+  opacity: 1;
+}
+
+/* Everything fades down to plain white, which is the home page background */
+.portal.finish {
+  background: #fff;
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+}
+
+.portal.finish #portal-world {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
