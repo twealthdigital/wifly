@@ -163,7 +163,7 @@ html, body { background: #f2f4fa; }
 .home .details .copy { font-weight: 700; }
 
 /* Booked trips: inverse of the route card (deep blue body, white top) */
-#list-trips { --deep: #0f2266; --soft: #aab4d8; --rule: rgba(255,255,255,.22); }
+#list-trips { --deep: var(--navy); --soft: #aab4d8; --rule: rgba(255,255,255,.22); }
 #list-trips .flight { color: #fff; cursor: default; }
 #list-trips .band { background: #fff; color: var(--navy); }
 #list-trips .body, #list-trips .side { background: var(--deep); }
@@ -173,9 +173,10 @@ html, body { background: #f2f4fa; }
 #list-trips .line i { background: #fff; }
 #list-trips .line svg, #list-trips .bars { fill: #fff; }
 #list-trips .meta { border-top-color: var(--rule); background: radial-gradient(circle at 0 0, transparent 8px, var(--deep) 8.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 0, transparent 8px, var(--deep) 8.5px) right / 51% 100% no-repeat; }
-#list-trips .copy { color: #fff; }
-#list-trips .flight .copy.done, #list-trips .details .copy.done { color: #8ff0b8; }
+#list-trips .flight .copy { color: #fff; }
+#list-trips .flight .copy.done { color: #8ff0b8; }
 
 /* Details sit in their own panel below the ticket, not tucked behind it */
-#list-trips .details { margin: 8px 0 0; padding: 16px; border-radius: 18px; background: var(--deep); color: #fff; }
+#list-trips .details { margin: 8px 0 0; padding: 16px; border-radius: 18px; background: #fff; color: var(--navy); }
+#list-trips .details small { color: var(--muted); }
 #list-trips .trip { margin-bottom: 8px; }
