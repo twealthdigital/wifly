@@ -8,15 +8,24 @@
   --danger: #d93d4a;
 }
 
+/* The page can scroll, so the browser can bring a field above the keyboard */
+html,
+body {
+  height: auto;
+  min-height: 100%;
+}
+
+body {
+  overflow: hidden auto;
+}
+
 .auth {
+  position: relative;
   align-items: stretch;
   justify-content: center;
 }
 
 .auth-column {
-  /* Lifted by main.js when the keyboard would cover the field being typed in */
-  transform: translateY(calc(var(--kb-shift, 0px) * -1));
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   width: 100%;
   max-width: 560px;
   height: 100%;
