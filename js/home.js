@@ -79,15 +79,58 @@
     });
   });
 
-  document.querySelectorAll(".ticket").forEach(function (t) {
-    t.addEventListener("click", function () {
-      from.value = t.dataset.from; to.value = t.dataset.to; cities();
+  // Popular routes (sample data until real flights are connected)
+  var routes = [
+    ["LOS", "Lagos", "07:30", "ABV", "Abuja", "08:45", "1h 15m", "Air Peace", "AP", "P4 7120", "₦98,000", "Terminal 2"],
+    ["ABV", "Abuja", "11:10", "PHC", "Rivers", "12:20", "1h 10m", "Ibom Air", "IA", "QI 0521", "₦105,000", "Terminal 1"],
+    ["ENU", "Enugu", "15:40", "LOS", "Lagos", "16:45", "1h 05m", "United Nigeria", "UN", "U5 0304", "₦92,000", "Main terminal"]
+  ];
+  var day = new Date().toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  var copyIcon = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg>';
+  var curve = "M6 40Q60 -6 114 40";
+  $("flights").innerHTML = routes.map(function (r) {
+    return '<article class="flight" tabindex="0" data-from="' + r[0] + '" data-to="' + r[3] + '">' +
+      '<div class="times"><div><small>' + r[1] + " (" + r[0] + ')</small><b>' + r[2] + '</b><small>' + day + '</small></div>' +
+      '<div class="arc"><svg viewBox="0 0 120 44" aria-hidden="true"><path d="' + curve + '"/><path class="fill" pathLength="100" d="' + curve + '"/></svg><small>' + r[6] + '</small></div>' +
+      '<div><small>' + r[4] + " (" + r[3] + ')</small><b>' + r[5] + '</b><small>' + day + '</small></div></div>' +
+      '<div class="info"><span class="airline"><i>' + r[8] + '</i>' + r[7] + '</span><button type="button" class="copy" aria-label="Copy flight number">' + r[9] + copyIcon + '</button></div>' +
+      '<div class="extra"><small>Non-stop · Economy · ' + r[11] + '</small><span><small>from</small><strong>' + r[10] + '</strong></span></div></article>';
+  }).join("");
+
+  // The curve fills to halfway when its card scrolls into view
+  var watcher = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) { entry.target.classList.add("seen"); watcher.unobserve(entry.target); }
+    });
+  }, { threshold: 0.6 });
+
+  document.querySelectorAll(".flight").forEach(function (card) {
+    watcher.observe(card);
+    function pick() {
+      from.value = card.dataset.from; to.value = card.dataset.to; cities();
       document.querySelector(".page").scrollTo({ top: 0, behavior: "smooth" });
+    }
+    card.addEventListener("click", pick);
+    card.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target === card) pick(); });
+    card.querySelector(".copy").addEventListener("click", function (e) {
+      e.stopPropagation();
+      var code = e.currentTarget.textContent;
+      if (!navigator.clipboard) return toast("Copy is not available here");
+      navigator.clipboard.writeText(code).then(function () { toast(code + " copied"); }, function () { toast("Could not copy"); });
     });
   });
 
   $("go").addEventListener("click", function () {
-    toast(from.value === to.value ? "Pick two different cities" : "Flight results are coming next");
+    var go = this;
+    if (from.value === to.value) return toast("Pick two different cities");
+    closeMenus();
+    go.disabled = true;
+    go.classList.add("loading");
+    setTimeout(function () {
+      go.classList.remove("loading");
+      go.disabled = false;
+      toast("Flight results are coming next");
+    }, 2000);
   });
   document.querySelectorAll(".dock button:not(.on)").forEach(function (b) {
     b.addEventListener("click", function () { toast(b.textContent + " is coming soon"); });

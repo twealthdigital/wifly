@@ -44,21 +44,11 @@
         <div><small>Passengers</small><select><option>1 adult</option><option>2 adults</option><option>3 adults</option><option>4 adults</option></select></div>
         <div><small>Class</small><select><option>Economy</option><option>Business</option><option>First</option></select></div>
       </div>
-      <button type="button" class="go" id="go"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>Search flights</button>
+      <button type="button" class="go" id="go"><span class="go-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>Search flights</span><span class="spin" aria-hidden="true"></span></button>
     </section>
 
     <h2>Popular routes</h2>
-    <div class="rail">
-      <button class="ticket" type="button" data-from="LOS" data-to="ABV">
-  <span class="leg"><span><b>Lagos</b><small>LOS</small></span><i><svg viewBox="-180 -180 360 360"><path fill="currentColor" d="M0-172C14-172 22-150 22-120V-28L134 60Q140 66 135 78L22 38V112L68 146Q72 152 66 162L14 140Q8 175 0 178Q-8 175-14 140L-66 162Q-72 152-68 146L-22 112V38L-135 78Q-140 66-134 60L-22-28V-120C-22-150-14-172 0-172Z"/></svg></i><span><b>Abuja</b><small>ABV</small></span></span>
-  <span class="stub"><small>1h 15m</small><strong>from ₦98,000</strong></span></button>
-      <button class="ticket" type="button" data-from="ABV" data-to="PHC">
-  <span class="leg"><span><b>Abuja</b><small>ABV</small></span><i><svg viewBox="-180 -180 360 360"><path fill="currentColor" d="M0-172C14-172 22-150 22-120V-28L134 60Q140 66 135 78L22 38V112L68 146Q72 152 66 162L14 140Q8 175 0 178Q-8 175-14 140L-66 162Q-72 152-68 146L-22 112V38L-135 78Q-140 66-134 60L-22-28V-120C-22-150-14-172 0-172Z"/></svg></i><span><b>Rivers</b><small>PHC</small></span></span>
-  <span class="stub"><small>1h 10m</small><strong>from ₦105,000</strong></span></button>
-      <button class="ticket" type="button" data-from="ENU" data-to="LOS">
-  <span class="leg"><span><b>Enugu</b><small>ENU</small></span><i><svg viewBox="-180 -180 360 360"><path fill="currentColor" d="M0-172C14-172 22-150 22-120V-28L134 60Q140 66 135 78L22 38V112L68 146Q72 152 66 162L14 140Q8 175 0 178Q-8 175-14 140L-66 162Q-72 152-68 146L-22 112V38L-135 78Q-140 66-134 60L-22-28V-120C-22-150-14-172 0-172Z"/></svg></i><span><b>Lagos</b><small>LOS</small></span></span>
-  <span class="stub"><small>1h 05m</small><strong>from ₦92,000</strong></span></button>
-    </div>
+    <div class="flights" id="flights"></div>
   </div>
   <p class="toast" id="toast" role="status"></p>
   <nav class="dock" aria-label="Main">

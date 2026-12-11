@@ -30,17 +30,6 @@ html, body { background: #f2f4fa; }
 .home .go { width: 100%; margin-top: 12px; height: 52px; border-radius: 16px; background: var(--navy); color: #fff; font-weight: 600; }
 
 .home h2 { margin: 26px 20px 12px; font-size: 18px; }
-.rail { display: flex; gap: 12px; overflow-x: auto; padding: 0 16px 8px; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.home .ticket { flex: 0 0 250px; text-align: left; scroll-snap-align: center; }
-.leg, .stub { display: flex; align-items: center; justify-content: space-between; padding: 16px; }
-.leg { background: var(--navy); color: #fff; border-radius: 20px 20px 0 0; }
-.leg span { display: grid; }
-.leg b { font-size: 24px; }
-.leg small { color: #b9c3e6; }
-.leg i { width: 24px; height: 24px; transform: rotate(90deg); color: #8ea2ff; }
-.stub { position: relative; background: #fff; border-radius: 0 0 20px 20px; border-top: 2px dashed var(--line); font-size: 14px; }
-.stub::before, .stub::after { content: ""; position: absolute; top: -9px; width: 16px; height: 16px; border-radius: 50%; background: #f2f4fa; left: -8px; }
-.stub::after { left: auto; right: -8px; }
 
 .dock { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom)); width: min(92%, 420px); display: flex; padding: 6px; background: var(--navy); border-radius: 999px; box-shadow: 0 10px 30px rgba(10,22,51,.3); }
 .home .dock button { flex: 1; padding: 12px 0; border-radius: 999px; color: #b9c3e6; font-size: 13px; font-weight: 600; }
@@ -75,3 +64,35 @@ html, body { background: #f2f4fa; }
 
 .home .go { display: flex; align-items: center; justify-content: center; gap: 10px; }
 .go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+
+/* Search button folds into a circle in the center while it loads */
+.home .go { position: relative; margin: 12px auto 0; transition: width .45s cubic-bezier(.65,0,.35,1), border-radius .45s; }
+.home .go.loading { width: 52px; border-radius: 26px; }
+.go-label { display: flex; align-items: center; gap: 10px; white-space: nowrap; transition: opacity .2s; }
+.go.loading .go-label { opacity: 0; }
+.spin { position: absolute; left: calc(50% - 12px); top: 14px; width: 24px; height: 24px; border-radius: 50%; border: 3px solid rgba(255,255,255,.25); border-top-color: #fff; opacity: 0; }
+.go.loading .spin { opacity: 1; transition: opacity .2s .3s; animation: roll .7s linear infinite; }
+@keyframes roll { to { transform: rotate(360deg); } }
+
+/* Flight cards */
+.flights { display: grid; gap: 14px; padding: 0 16px; }
+.flight { padding: 18px 18px 14px; border-radius: 24px; background: linear-gradient(160deg, #16275c, var(--navy)); color: #fff; box-shadow: 0 12px 26px rgba(10,22,51,.22); cursor: pointer; }
+.times { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; }
+.times > :last-child { text-align: right; }
+.times b { display: block; font-size: 28px; letter-spacing: -.5px; }
+.flight small { display: block; color: #aab4d8; }
+.arc { position: relative; text-align: center; }
+.arc svg { width: 100%; fill: none; stroke-width: 3; stroke-linecap: round; }
+.arc path { stroke: rgba(255,255,255,.18); }
+.arc .fill { stroke: #8ea2ff; stroke-dasharray: 100 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1) .25s; }
+.flight.seen .fill { stroke-dashoffset: 50; }
+.arc small { margin-top: -12px; }
+.info, .airline, .home .copy { display: flex; align-items: center; }
+.info { justify-content: space-between; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13.5px; }
+.airline { gap: 10px; }
+.airline i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: var(--navy); font: 700 11px var(--font-ui); }
+.home .copy { gap: 6px; color: #fff; font-weight: 600; padding: 6px 0; }
+.copy svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; }
+.extra { display: flex; justify-content: space-between; align-items: end; margin-top: 10px; font-size: 13px; }
+.extra strong { font-size: 18px; }
+@media (prefers-reduced-motion: reduce) { .arc .fill, .home .go { transition: none; } }
