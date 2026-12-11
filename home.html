@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <!-- A refresh starts the app again from the loading page -->
+  <script>
+    (function () {
+      var nav = performance.getEntriesByType("navigation")[0];
+      if (nav && nav.type === "reload") location.replace("index.html");
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <title>wifly | Home</title>
