@@ -141,7 +141,6 @@
     setTimeout(function () {
       go.classList.remove("loading");
       go.disabled = false;
-      toast("Flight results are coming next");
     }, 2000);
   });
   // Dock: the white pill slides to the pressed tab
@@ -151,7 +150,6 @@
     b.addEventListener("click", function () {
       dock.style.setProperty("--tab", i);
       tabs.forEach(function (t) { t.classList.toggle("on", t === b); });
-      if (i > 0) toast(b.textContent + " is coming soon");
     });
   });
 
