@@ -87,7 +87,13 @@
     }, { threshold: 0.6 });
     document.querySelectorAll(".flight").forEach(function (el) { watcher.observe(el); });
 
-    document.querySelectorAll(".copy").forEach(function (button) {
+    wireCopy(document);
+  }
+
+  function wireCopy(root) {
+    root.querySelectorAll(".copy").forEach(function (button) {
+      if (button.dataset.wired) return;
+      button.dataset.wired = "1";
       var label = button.firstChild, original = label.innerHTML, back;
       function swapTo(html, done) {
         button.classList.add("swap");
@@ -109,7 +115,7 @@
   }
 
   // Dock: the pill slides to the pressed tab, then the page opens
-  var pages = ["home.html", "trips.html"];
+  var pages = ["home.html", "trips.html", "status.html"];
   var dock = document.querySelector(".dock");
   var tabs = dock.querySelectorAll("button");
   var here = Number(dock.dataset.page);
@@ -142,5 +148,70 @@
   window.addEventListener("resize", stretch);
   stretch();
 
-  window.WiflyApp = { routes: routes, card: card, copyButton: copyButton, day: dayFromToday, wireCards: wireCards, toast: toast };
+  // Bottom sheet: drag the handle up to expand, down to close
+  var sheet, back, sy = 0;
+  function openSheet(title, html) {
+    if (!sheet) {
+      back = document.createElement("div"); back.className = "sheet-back";
+      sheet = document.createElement("section"); sheet.className = "sheet";
+      sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true");
+      sheet.innerHTML = '<header class="grab"><i></i><h3></h3><button type="button" class="x" aria-label="Close">✕</button></header><div class="sheet-body"></div>';
+      home.appendChild(back); home.appendChild(sheet);
+      back.addEventListener("click", closeSheet);
+      sheet.querySelector(".x").addEventListener("click", closeSheet);
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+      var grab = sheet.querySelector(".grab"), start, startY, t0, base;
+      grab.addEventListener("pointerdown", function (e) {
+        if (e.target.closest(".x")) return;
+        start = e.clientY; t0 = Date.now(); base = sy;
+        grab.setPointerCapture(e.pointerId); sheet.classList.add("drag");
+      });
+      grab.addEventListener("pointermove", function (e) {
+        if (start == null) return;
+        var y = base + e.clientY - start;
+        if (y < 0) y = y / 3;
+        place(y);
+      });
+      function release(e) {
+        if (start == null) return;
+        var dy = e.clientY - start, v = dy / Math.max(1, Date.now() - t0), gap = rest();
+        start = null; sheet.classList.remove("drag");
+        if (dy > 0 && (v > 0.6 || sy > gap + 110)) return closeSheet();
+        if (dy < 0 && (v < -0.4 || sy < gap / 2)) return place(0);
+        place(sy < gap / 2 ? 0 : gap);
+      }
+      grab.addEventListener("pointerup", release);
+      grab.addEventListener("pointercancel", release);
+    }
+    sheet.querySelector("h3").textContent = title;
+    var body = sheet.querySelector(".sheet-body");
+    body.innerHTML = html; body.scrollTop = 0;
+    wireCopy(body);
+    sheet.classList.add("drag"); place(sheet.offsetHeight); sheet.offsetHeight;
+    sheet.classList.remove("drag");
+    home.classList.add("sheet-on"); page.style.overflow = "hidden";
+    requestAnimationFrame(function () { place(rest()); });
+  }
+  function rest() { return Math.round(sheet.offsetHeight * 0.1); }
+  function place(y) { sy = y; sheet.style.transform = "translateY(" + y + "px)"; if (back) back.style.opacity = Math.max(0, Math.min(1, 1 - y / sheet.offsetHeight)); }
+  function closeSheet() {
+    if (!sheet || !home.classList.contains("sheet-on")) return;
+    home.classList.remove("sheet-on"); page.style.overflow = "";
+    place(sheet.offsetHeight + 20);
+  }
+
+  // Full trip details for the sheet
+  function tripSheet(r, day, trip, extra) {
+    extra = extra || {};
+    function row(label, value) { return '<div><small>' + label + '</small><b>' + value + '</b></div>'; }
+    var done = trip.label === "Flown" ? 4 : 1;
+    return '<div class="trip-sheet">' + card(r, day, trip) + '</div>' +
+      '<ol class="steps light" style="--done:' + (done === 4 ? 3 : 0) + '">' + ["Booked", "Check in", "Bag drop", "Boarding"].map(function (s, i) { return '<li' + (i < done ? ' class="ok"' : '') + '>' + s + '</li>'; }).join("") + '</ol>' +
+      '<div class="sheet-grid">' + row("Date", day) + row("Status", trip.label) + row("Terminal", r[11]) + row("Gate", extra.gate || "TBA") +
+      row("Boarding", extra.boarding || "TBA") + row("Seat", trip.seat) + row("Class", "Economy") + row("Baggage", "23 kg") +
+      '<div><small>Booking code</small>' + copyButton(extra.code || "WF7K2Q", "Copy booking code") + '</div>' + row("Airline", r[7]) + '</div>' +
+      '<div class="sheet-actions"><button type="button" class="ghost">Manage booking</button><button type="button" class="solid">' + (trip.label === "Flown" ? "Get receipt" : "Check in") + '</button></div>';
+  }
+
+  window.WiflyApp = { routes: routes, card: card, copyButton: copyButton, day: dayFromToday, wireCards: wireCards, wireCopy: wireCopy, toast: toast, sheet: openSheet, closeSheet: closeSheet, tripSheet: tripSheet };
 })();

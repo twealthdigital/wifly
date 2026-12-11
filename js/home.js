@@ -98,8 +98,15 @@
   });
 })();
 
-/* Next trip countdown, misc buttons */
+/* Next trip countdown, details sheet, misc buttons */
 (function () {
+  var app = window.WiflyApp;
+  function details() {
+    var r = ["ABV", "Abuja", "07:40", "LOS", "Lagos", "08:50", "1h 10m", "Air Peace", "AP", "WF 212", "₦98,000", "Main terminal"];
+    app.sheet("ABV → LOS", app.tripSheet(r, "Fri, 18 Dec", { label: "Upcoming", seat: "14C" }, { code: "WF7K2Q" }));
+  }
+  document.getElementById("next-details").addEventListener("click", details);
+  document.querySelector(".next").addEventListener("click", details);
   var toast = window.WiflyApp && window.WiflyApp.toast;
   var left = document.getElementById("checkin-left");
   var flight = new Date("2026-12-18T07:40:00+01:00"), opens = flight - 24 * 3600e3;

@@ -3,14 +3,18 @@
   function $(id) { return document.getElementById(id); }
   var app = window.WiflyApp;
 
-  function detail(label, value) { return '<div><small>' + label + '</small><b>' + value + '</b></div>'; }
-
+  var trips = [
+    [app.routes[0], app.day(3), { label: "Upcoming", seat: "14C" }, { gate: "B4", boarding: "6:55 AM", code: "WF7K2Q" }],
+    [app.routes[2], app.day(-20), { label: "Flown", seat: "8A" }, { gate: "A2", boarding: "3:05 PM", code: "WF3M8D" }]
+  ];
   $("list-trips").innerHTML =
-    '<div class="trip">' + app.card(app.routes[0], app.day(3), { label: "Upcoming", seat: "14C" }) +
-      '<div class="details">' + detail("Departure", "Terminal 2") + detail("Gate", "B4") +
-      '<div><small>Booking code</small>' + app.copyButton("WF7K2Q", "Copy booking code") + '</div>' + detail("Boarding", "6:55 AM") +
-      '</div></div>' +
-    app.card(app.routes[2], app.day(-20), { label: "Flown", seat: "8A" });
+    '<div class="head"><h2>Upcoming</h2></div>' + app.card.apply(null, trips[0].slice(0, 3)) +
+    '<div class="head"><h2>Flown</h2><a class="more" href="status.html">See all</a></div>' + app.card.apply(null, trips[1].slice(0, 3));
+  $("list-trips").querySelectorAll(".flight").forEach(function (el, i) {
+    function open() { var t = trips[i]; app.sheet(t[0][0] + " → " + t[0][3], app.tripSheet(t[0], t[1], t[2], t[3])); }
+    el.addEventListener("click", open);
+    el.addEventListener("keydown", function (e) { if (e.key === "Enter") open(); });
+  });
   $("list-routes").innerHTML = app.routes.map(function (r) { return app.card(r, app.day(0)); }).join("");
   app.wireCards();
 
