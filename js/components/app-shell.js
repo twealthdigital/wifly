@@ -127,6 +127,7 @@
   tabs.forEach(function (b, i) {
     b.addEventListener("click", function () {
       select(i);
+      if (i === 3) return openSheet("Profile", profileSheet(), function () { select(here); });
       if (i !== here && pages[i]) setTimeout(function () { location.href = pages[i]; }, 320);
     });
   });
@@ -149,8 +150,9 @@
   stretch();
 
   // Bottom sheet: drag the handle up to expand, down to close
-  var sheet, back, sy = 0;
-  function openSheet(title, html) {
+  var sheet, back, sy = 0, sheetClose;
+  function openSheet(title, html, onClose) {
+    sheetClose = onClose;
     if (!sheet) {
       back = document.createElement("div"); back.className = "sheet-back";
       sheet = document.createElement("section"); sheet.className = "sheet";
@@ -187,6 +189,13 @@
     var body = sheet.querySelector(".sheet-body");
     body.innerHTML = html; body.scrollTop = 0;
     wireCopy(body);
+    body.querySelectorAll("[data-msg]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var sw = b.querySelector(".switch");
+        if (sw) { var on = sw.classList.toggle("on"); sw.setAttribute("aria-checked", on); return toast(on ? "Notifications on" : "Notifications off"); }
+        toast(b.dataset.msg);
+      });
+    });
     sheet.classList.add("drag"); place(sheet.offsetHeight); sheet.offsetHeight;
     sheet.classList.remove("drag");
     home.classList.add("sheet-on"); page.style.overflow = "hidden";
@@ -197,7 +206,32 @@
   function closeSheet() {
     if (!sheet || !home.classList.contains("sheet-on")) return;
     home.classList.remove("sheet-on"); page.style.overflow = "";
+    if (sheetClose) { var cb = sheetClose; sheetClose = null; cb(); }
     place(sheet.offsetHeight + 20);
+  }
+
+  // Profile sheet
+  function profileSheet() {
+    var ic = {
+      user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+      doc: '<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/>',
+      group: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .7 3 2.3 3.5 5"/>',
+      card: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/>',
+      bell: '<path d="M18 8.5a6 6 0 0 0-12 0c0 6.5-2.5 8.5-2.5 8.5h17S18 15 18 8.5M10.2 20.5a2 2 0 0 0 3.6 0"/>',
+      cash: '<circle cx="12" cy="12" r="9"/><path d="M8 9h8M8 13h8M10 7l2 10 2-10"/>',
+      help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
+      lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'
+    };
+    function row(icon, label, value, toggle) {
+      return '<li><button type="button" data-msg="' + label + '"><svg viewBox="0 0 24 24">' + ic[icon] + '</svg><span>' + label + '</span>' +
+        (toggle ? '<i class="switch on" role="switch" aria-checked="true"></i>' : (value ? '<em>' + value + '</em>' : '') + '<b>›</b>') + '</button></li>';
+    }
+    return '<div class="prof-head"><div class="prof-av">F</div><div><h4>Fortune</h4><small>fortune@wifly.app · +234 801 234 5678</small></div><button type="button" class="prof-edit" data-msg="Edit profile">Edit</button></div>' +
+      '<div class="prof-stats"><div><b>3</b><small>Trips</small></div><div><b>2</b><small>Flown</small></div><div><b>1,240</b><small>Miles</small></div></div>' +
+      '<h5>Account</h5><ul class="prof-list">' + row("user", "Personal info") + row("doc", "Travel documents", "NIN, Passport") + row("group", "Saved travellers", "2") + row("card", "Payment methods", "•••• 4417") + '</ul>' +
+      '<h5>Preferences</h5><ul class="prof-list">' + row("bell", "Flight notifications", "", true) + row("cash", "Currency", "₦ NGN") + '</ul>' +
+      '<h5>Support</h5><ul class="prof-list">' + row("help", "Help centre") + row("lock", "Privacy & security") + '</ul>' +
+      '<button type="button" class="prof-out" data-msg="Logged out">Log out</button>';
   }
 
   // Full trip details for the sheet
