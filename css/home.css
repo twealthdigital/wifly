@@ -16,7 +16,7 @@ html, body { background: #f2f4fa; }
 .home .tabs button { flex: 1; padding: 9px; border-radius: 11px; font-size: 13.5px; font-weight: 600; }
 .home .tabs .on { background: var(--navy); color: #fff; }
 .route { display: flex; align-items: center; justify-content: space-between; padding: 18px 8px; }
-.route label { display: grid; width: 38%; }
+.route > div { display: grid; width: 38%; }
 .route .end { text-align: right; justify-items: end; }
 .route select { appearance: none; border: 0; background: none; font-size: 26px; font-weight: 700; width: 100%; }
 .route .end select { text-align: right; text-align-last: right; }
@@ -24,8 +24,8 @@ html, body { background: #f2f4fa; }
 .home #swap { width: 48px; height: 48px; border-radius: 50%; background: var(--blue); color: #fff; padding: 11px; transform: rotate(90deg); transition: transform .5s ease; }
 .home #swap.flip { transform: rotate(270deg); }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.grid label { display: grid; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 14px; min-width: 0; }
-.grid label[hidden] { display: none; }
+.grid > * { display: grid; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 14px; min-width: 0; }
+.grid > [hidden] { display: none; }
 .grid input, .grid select { border: 0; background: none; font-size: 16px; font-weight: 600; width: 100%; min-width: 0; height: 24px; }
 .home .go { width: 100%; margin-top: 12px; height: 52px; border-radius: 16px; background: var(--navy); color: #fff; font-weight: 600; }
 
@@ -47,4 +47,31 @@ html, body { background: #f2f4fa; }
 .home .dock .on { background: #fff; color: var(--navy); }
 .toast { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); padding: 10px 16px; border-radius: 12px; background: var(--blue); color: #fff; font-size: 13px; white-space: nowrap; }
 .toast:empty { display: none; }
-#return-box[hidden] ~ label:last-child { grid-column: 1 / -1; }
+#return-box[hidden] ~ :last-child { grid-column: 1 / -1; }
+
+/* Sliding trip type pill */
+.home .tabs { position: relative; }
+.tabs::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 11px; background: var(--navy); transition: transform .35s cubic-bezier(.22,1,.36,1); }
+.tabs.round::before { transform: translateX(100%); }
+.home .tabs button { position: relative; transition: color .3s; }
+.home .tabs .on { background: none; }
+
+/* Plain navy plane, dashed box around the destination */
+.home #swap { background: none; color: var(--navy); padding: 9px; }
+.home .route > div { width: 40%; padding: 8px 10px; border: 1.5px dashed transparent; border-radius: 18px; }
+.home .route > .end { border-color: var(--navy); }
+
+/* Custom dropdowns */
+.route > div, .grid > div { position: relative; }
+.home .pick { display: flex; align-items: center; gap: 6px; padding: 0; font-weight: 600; font-size: 16px; text-align: left; white-space: nowrap; }
+.home .route .pick { font-size: 26px; font-weight: 700; }
+.pick::after { content: ""; width: 7px; height: 7px; margin: -3px 0 0 2px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.grid .pick::after { margin-left: auto; }
+.menu { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; min-width: max(100%, 160px); max-height: 230px; overflow-y: auto; padding: 6px; list-style: none; background: #fff; border: 1.5px solid var(--line); border-radius: 16px; box-shadow: 0 14px 34px rgba(10,22,51,.18); text-align: left; }
+.end .menu { left: auto; right: 0; }
+.menu[hidden] { display: none; }
+.home .menu button { width: 100%; padding: 11px 12px; border-radius: 10px; text-align: left; font-size: 15px; }
+.home .menu [aria-selected="true"] { background: var(--navy); color: #fff; }
+
+.home .go { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }

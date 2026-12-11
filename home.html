@@ -34,17 +34,17 @@
     <section class="card search" aria-label="Search flights">
       <div class="tabs"><button type="button" class="on">One way</button><button type="button">Round trip</button></div>
       <div class="route">
-        <label><small>From</small><select id="from" aria-label="from"><option value="LOS" data-city="Ikeja, LOS" selected>Lagos</option><option value="ABV" data-city="FCT, ABV">Abuja</option><option value="PHC" data-city="Port Harcourt, PHC">Rivers</option><option value="ENU" data-city="Enugu, ENU">Enugu</option><option value="KAN" data-city="Kano, KAN">Kano</option><option value="BNI" data-city="Benin, BNI">Edo</option><option value="ABB" data-city="Asaba, ABB">Delta</option></select><span id="from-city">Ikeja, LOS</span></label>
+        <div><small>From</small><select id="from" aria-label="from"><option value="LOS" data-city="Ikeja, LOS" selected>Lagos</option><option value="ABV" data-city="FCT, ABV">Abuja</option><option value="PHC" data-city="Port Harcourt, PHC">Rivers</option><option value="ENU" data-city="Enugu, ENU">Enugu</option><option value="KAN" data-city="Kano, KAN">Kano</option><option value="BNI" data-city="Benin, BNI">Edo</option><option value="ABB" data-city="Asaba, ABB">Delta</option></select><span id="from-city">Ikeja, LOS</span></div>
         <button type="button" id="swap" aria-label="Swap cities"><svg viewBox="-180 -180 360 360"><path fill="currentColor" d="M0-172C14-172 22-150 22-120V-28L134 60Q140 66 135 78L22 38V112L68 146Q72 152 66 162L14 140Q8 175 0 178Q-8 175-14 140L-66 162Q-72 152-68 146L-22 112V38L-135 78Q-140 66-134 60L-22-28V-120C-22-150-14-172 0-172Z"/></svg></button>
-        <label class="end"><small>To</small><select id="to" aria-label="to"><option value="LOS" data-city="Ikeja, LOS">Lagos</option><option value="ABV" data-city="FCT, ABV" selected>Abuja</option><option value="PHC" data-city="Port Harcourt, PHC">Rivers</option><option value="ENU" data-city="Enugu, ENU">Enugu</option><option value="KAN" data-city="Kano, KAN">Kano</option><option value="BNI" data-city="Benin, BNI">Edo</option><option value="ABB" data-city="Asaba, ABB">Delta</option></select><span id="to-city">FCT, ABV</span></label>
+        <div class="end"><small>To</small><select id="to" aria-label="to"><option value="LOS" data-city="Ikeja, LOS">Lagos</option><option value="ABV" data-city="FCT, ABV" selected>Abuja</option><option value="PHC" data-city="Port Harcourt, PHC">Rivers</option><option value="ENU" data-city="Enugu, ENU">Enugu</option><option value="KAN" data-city="Kano, KAN">Kano</option><option value="BNI" data-city="Benin, BNI">Edo</option><option value="ABB" data-city="Asaba, ABB">Delta</option></select><span id="to-city">FCT, ABV</span></div>
       </div>
       <div class="grid">
         <label><small>Departure</small><input type="date" id="depart"></label>
         <label id="return-box" hidden><small>Return</small><input type="date" id="return"></label>
-        <label><small>Passengers</small><select><option>1 adult</option><option>2 adults</option><option>3 adults</option><option>4 adults</option></select></label>
-        <label><small>Class</small><select><option>Economy</option><option>Business</option><option>First</option></select></label>
+        <div><small>Passengers</small><select><option>1 adult</option><option>2 adults</option><option>3 adults</option><option>4 adults</option></select></div>
+        <div><small>Class</small><select><option>Economy</option><option>Business</option><option>First</option></select></div>
       </div>
-      <button type="button" class="go" id="go">Search flights</button>
+      <button type="button" class="go" id="go"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>Search flights</button>
     </section>
 
     <h2>Popular routes</h2>

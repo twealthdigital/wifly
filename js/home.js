@@ -9,7 +9,54 @@
     $("toast").textContent = text;
     timer = setTimeout(function () { $("toast").textContent = ""; }, 2200);
   }
+  // Custom dropdowns: the hidden select keeps the value, we draw the button and list
+  var menus = [];
+  function closeMenus(except) {
+    menus.forEach(function (m) {
+      if (m.list !== except) { m.list.hidden = true; m.btn.setAttribute("aria-expanded", "false"); }
+    });
+  }
+  document.querySelectorAll(".search select").forEach(function (select) {
+    var btn = document.createElement("button");
+    var list = document.createElement("ul");
+    btn.type = "button";
+    btn.className = "pick";
+    btn.setAttribute("aria-expanded", "false");
+    list.className = "menu";
+    list.hidden = true;
+    function sync() {
+      btn.textContent = select.options[select.selectedIndex].text;
+      list.querySelectorAll("button").forEach(function (b, i) { b.setAttribute("aria-selected", i === select.selectedIndex); });
+    }
+    Array.prototype.forEach.call(select.options, function (option, i) {
+      var item = document.createElement("button");
+      item.type = "button";
+      item.textContent = option.text;
+      item.addEventListener("click", function () {
+        select.selectedIndex = i;
+        select.dispatchEvent(new Event("change"));
+        sync();
+        closeMenus();
+      });
+      list.appendChild(document.createElement("li")).appendChild(item);
+    });
+    btn.addEventListener("click", function () {
+      closeMenus(list);
+      list.hidden = !list.hidden;
+      btn.setAttribute("aria-expanded", String(!list.hidden));
+    });
+    select.hidden = true;
+    select.after(btn, list);
+    menus.push({ btn: btn, list: list, sync: sync });
+    sync();
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".pick, .menu")) closeMenus();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenus(); });
+
   function cities() {
+    menus.forEach(function (m) { m.sync(); });
     [from, to].forEach(function (s) { $(s.id + "-city").textContent = s.options[s.selectedIndex].dataset.city; });
   }
   from.addEventListener("change", cities);
@@ -28,6 +75,7 @@
     btn.addEventListener("click", function () {
       all.forEach(function (b) { b.classList.toggle("on", b === btn); });
       $("return-box").hidden = i === 0;
+      btn.parentElement.classList.toggle("round", i === 1);
     });
   });
 
