@@ -9,7 +9,7 @@ html, body { background: #f2f4fa; }
 .top { position: relative; overflow: hidden; padding: calc(max(env(safe-area-inset-top), 36px) + 44px) 24px 132px; background: linear-gradient(170deg, #142c7c 0%, #0f2266 55%, #0a1a50 100%); color: #fff; border-radius: 0 0 40px 40px; }
 .top p { font-size: 15px; font-weight: 500; opacity: .92; }
 .top h1 { font-size: 30px; letter-spacing: -.6px; margin-top: 4px; }
-.arcs { position: absolute; right: -30px; top: 48px; width: 240px; fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; opacity: .18; }
+.arcs { position: absolute; right: -30px; top: 6px; width: 240px; fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; opacity: .18; }
 
 .card { position: relative; margin: -100px 16px 0; padding: 14px; background: #fff; border-radius: 26px; box-shadow: 0 16px 40px rgba(10,22,51,.14); }
 .tabs { display: flex; padding: 4px; background: #f2f4fa; border-radius: 14px; }
@@ -180,3 +180,9 @@ html, body { background: #f2f4fa; }
 #list-trips .details { margin: 8px 0 0; padding: 16px; border-radius: 18px; background: #fff; color: var(--navy); }
 #list-trips .details small { color: var(--muted); }
 #list-trips .trip { margin-bottom: 8px; }
+
+/* Notification bell, no background, top right of the header */
+.home .bell { position: absolute; z-index: 1; top: calc(max(env(safe-area-inset-top), 36px) + 36px); right: 20px; width: 40px; height: 40px; padding: 8px; color: #fff; }
+.bell svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.bell i { position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: #ff5a5f; box-shadow: 0 0 0 2px #142c7c; }
+.home .bell:active { transform: scale(.92); }
