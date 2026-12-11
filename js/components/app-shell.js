@@ -210,6 +210,63 @@
     place(sheet.offsetHeight + 20);
   }
 
+  // Notifications side panel (80% width, slides in from the right)
+  var panel, shade;
+  var notes = [
+    ["plane", "Check-in opens tomorrow", "ABV → LOS · WF 212 on Fri, 18 Dec. Check in online from 07:40.", "2h", true],
+    ["gate", "Gate assigned", "Your LOS → ABV flight boards at Gate B4.", "5h", true],
+    ["tag", "Price drop on LOS → PHC", "Fares are down 12% for next week.", "1d", true],
+    ["check", "Trip complete", "Thanks for flying with us. Your receipt is ready.", "3d", false],
+    ["shield", "New sign-in", "Your account was opened on a new device.", "6d", false]
+  ];
+  var nic = {
+    plane: '<path d="M10.5 3.5 13 10l6.5 2.5-6.5 1.5-2.5 6.5L9 14 3.5 12 9 10z"/>',
+    gate: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M9 12h.01M15 12h.01"/>',
+    tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+    shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>'
+  };
+  function unread() { return notes.filter(function (n) { return n[4]; }).length; }
+  function badge() {
+    var n = unread();
+    document.querySelectorAll(".bell i").forEach(function (i) { i.textContent = n; i.hidden = !n; });
+  }
+  function renderNotes() {
+    panel.querySelector(".np-list").innerHTML = notes.map(function (n, i) {
+      return '<li' + (n[4] ? ' class="new"' : '') + '><button type="button" data-i="' + i + '"><span class="np-ic"><svg viewBox="0 0 24 24">' + nic[n[0]] + '</svg></span><span class="np-tx"><b>' + n[1] + '</b><small>' + n[2] + '</small></span><time>' + n[3] + '</time></button></li>';
+    }).join("");
+    panel.querySelector(".np-all").disabled = !unread();
+  }
+  function openPanel() {
+    if (!panel) {
+      shade = document.createElement("div"); shade.className = "np-shade";
+      panel = document.createElement("aside"); panel.className = "np"; panel.setAttribute("aria-label", "Notifications");
+      panel.innerHTML = '<header><h3>Notifications</h3><button type="button" class="np-all">Mark all read</button><button type="button" class="np-x" aria-label="Close">✕</button></header><ul class="np-list"></ul>';
+      home.appendChild(shade); home.appendChild(panel);
+      shade.addEventListener("click", closePanel);
+      panel.querySelector(".np-x").addEventListener("click", closePanel);
+      panel.querySelector(".np-all").addEventListener("click", function () { notes.forEach(function (n) { n[4] = false; }); renderNotes(); badge(); });
+      panel.querySelector(".np-list").addEventListener("click", function (e) {
+        var b = e.target.closest("button"); if (!b) return;
+        notes[b.dataset.i][4] = false; renderNotes(); badge();
+      });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePanel(); });
+      // swipe right to close
+      var sx = null;
+      panel.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; panel.classList.add("drag"); }, { passive: true });
+      panel.addEventListener("touchmove", function (e) { if (sx == null) return; var dx = Math.max(0, e.touches[0].clientX - sx); panel.style.transform = "translateX(" + dx + "px)"; }, { passive: true });
+      panel.addEventListener("touchend", function (e) {
+        var dx = e.changedTouches[0].clientX - sx; sx = null; panel.classList.remove("drag"); panel.style.transform = "";
+        if (dx > 80) closePanel();
+      });
+    }
+    renderNotes();
+    home.classList.add("np-on"); page.style.overflow = "hidden";
+  }
+  function closePanel() { if (!home.classList.contains("np-on")) return; home.classList.remove("np-on"); page.style.overflow = ""; }
+  document.querySelectorAll(".bell").forEach(function (b) { b.addEventListener("click", openPanel); });
+  badge();
+
   // Profile sheet
   function profileSheet() {
     var ic = {
