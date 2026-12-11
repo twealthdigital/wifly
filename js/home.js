@@ -98,7 +98,7 @@
   });
 })();
 
-/* Next trip countdown, fare alert toggles, misc buttons */
+/* Next trip countdown, misc buttons */
 (function () {
   var toast = window.WiflyApp && window.WiflyApp.toast;
   var left = document.getElementById("checkin-left");
@@ -108,13 +108,6 @@
     if (ms <= 0) { left.textContent = "open now"; next.classList.add("ok"); next.parentNode.style.setProperty("--done", 2); }
     else { var h = Math.floor(ms / 3600e3); left.textContent = "opens in " + (h >= 24 ? Math.floor(h / 24) + "d" : h + "h"); }
   }
-  document.querySelectorAll(".ring").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var on = b.classList.toggle("on");
-      b.setAttribute("aria-label", on ? "Alert on" : "Alert off");
-      if (toast) toast(on ? "Fare alert on" : "Fare alert off");
-    });
-  });
   document.querySelectorAll("[data-msg]").forEach(function (b) {
     b.addEventListener("click", function () { if (toast) toast(b.dataset.msg); });
   });
