@@ -32,7 +32,10 @@
       <h1>Flight status</h1>
     </header>
 
-    <div class="card"><p class="status-note">Tap any flight for full details</p></div>
+    <div class="card find">
+      <label class="find-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="find" type="search" placeholder="Flight no., booking code or city" autocomplete="off" enterkeyhint="search"><button type="button" id="find-clear" aria-label="Clear" hidden>✕</button></label>
+      <div class="find-chips" role="tablist"><button type="button" class="on" data-f="">All</button><button type="button" data-f="Upcoming">Upcoming</button><button type="button" data-f="Flown">Flown</button></div>
+    </div>
 
     <section class="flights list" id="list-status" aria-label="Flight status"></section>
   </div>

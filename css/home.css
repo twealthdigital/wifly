@@ -249,4 +249,17 @@ html, body { background: #f2f4fa; }
 a.more { text-decoration: none; }
 #list-status { display: grid; gap: 14px; padding: 0 16px 120px; }
 #list-status .flight { cursor: pointer; }
-.status-note { font-size: 13px; color: var(--muted); text-align: center; padding: 4px; }
+/* Status search bar */
+.find { display: grid; gap: 12px; }
+.find-bar { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 8px 0 16px; border-radius: 18px; background: #f2f4fa; border: 1.5px solid transparent; transition: border-color .2s, background .2s; }
+.find-bar:focus-within { background: #fff; border-color: var(--navy); }
+.find-bar svg { flex: none; width: 20px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
+.find-bar input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-size: 15px; color: var(--navy); }
+.find-bar input::placeholder { color: #8b93a7; }
+.find-bar input::-webkit-search-cancel-button { display: none; }
+.home .find-bar button { width: 32px; height: 32px; border-radius: 50%; background: #e2e6f0; font-size: 12px; }
+.find-chips { display: flex; gap: 8px; }
+.home .find-chips button { padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #f2f4fa; color: var(--muted); transition: background .2s, color .2s; }
+.home .find-chips .on { background: var(--navy); color: #fff; }
+.find-empty { text-align: center; padding: 30px 0; color: #fff; font-size: 14px; }
+#list-status .flight[hidden], .find-empty[hidden] { display: none; }
