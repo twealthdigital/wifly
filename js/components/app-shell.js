@@ -149,46 +149,66 @@
   window.addEventListener("resize", stretch);
   stretch();
 
-  // Bottom sheet: drag the handle up to expand, down to close
-  var sheet, back, sy = 0, sheetClose;
-  function openSheet(title, html, onClose) {
-    sheetClose = onClose;
-    if (!sheet) {
-      back = document.createElement("div"); back.className = "sheet-back";
-      sheet = document.createElement("section"); sheet.className = "sheet";
-      sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true");
-      sheet.innerHTML = '<header class="grab"><i></i><h3></h3><button type="button" class="x" aria-label="Close">✕</button></header><div class="sheet-body"></div>';
-      home.appendChild(back); home.appendChild(sheet);
-      back.addEventListener("click", closeSheet);
-      sheet.querySelector(".x").addEventListener("click", closeSheet);
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
-      var grab = sheet.querySelector(".grab"), start, startY, t0, base;
-      grab.addEventListener("pointerdown", function (e) {
-        if (e.target.closest(".x")) return;
-        start = e.clientY; t0 = Date.now(); base = sy;
-        grab.setPointerCapture(e.pointerId); sheet.classList.add("drag");
-      });
-      grab.addEventListener("pointermove", function (e) {
-        if (start == null) return;
-        var y = base + e.clientY - start;
-        if (y < 0) y = y / 3;
-        place(y);
-      });
-      function release(e) {
-        if (start == null) return;
-        var dy = e.clientY - start, v = dy / Math.max(1, Date.now() - t0), gap = rest();
-        start = null; sheet.classList.remove("drag");
-        if (dy > 0 && (v > 0.6 || sy > gap + 110)) return closeSheet();
-        if (dy < 0 && (v < -0.4 || sy < gap / 2)) return place(0);
-        place(sy < gap / 2 ? 0 : gap);
+  // Bottom sheets: drag the handle up to expand, down to close. Sheets can stack.
+  var open = [];
+  function makeSheet(extra) {
+    var sy = 0, onClose, back = document.createElement("div"), sheet = document.createElement("section");
+    back.className = "sheet-back " + extra; sheet.className = "sheet " + extra;
+    sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true");
+    sheet.innerHTML = '<header class="grab"><i></i><h3></h3><button type="button" class="x" aria-label="Close">✕</button></header><div class="sheet-body"></div>';
+    home.appendChild(back); home.appendChild(sheet);
+    function rest() { return extra ? 0 : Math.round(sheet.offsetHeight * 0.1); }
+    function place(y) { sy = y; sheet.style.transform = "translateY(" + y + "px)"; back.style.opacity = Math.max(0, Math.min(1, 1 - y / sheet.offsetHeight)); }
+    var api = {
+      open: function (title, html, cb) {
+        onClose = cb;
+        sheet.querySelector("h3").textContent = title;
+        var body = sheet.querySelector(".sheet-body");
+        body.innerHTML = html; body.scrollTop = 0;
+        wireCopy(body); wireBody(body);
+        sheet.classList.add("drag"); place(sheet.offsetHeight); sheet.offsetHeight;
+        sheet.classList.remove("drag");
+        sheet.classList.add("on"); back.classList.add("on");
+        if (open.indexOf(api) < 0) open.push(api);
+        page.style.overflow = "hidden";
+        requestAnimationFrame(function () { place(rest()); });
+      },
+      close: function () {
+        if (!sheet.classList.contains("on")) return;
+        sheet.classList.remove("on"); back.classList.remove("on");
+        open.splice(open.indexOf(api), 1);
+        if (!open.length) page.style.overflow = "";
+        if (onClose) { var c = onClose; onClose = null; c(); }
+        place(sheet.offsetHeight + 20);
       }
-      grab.addEventListener("pointerup", release);
-      grab.addEventListener("pointercancel", release);
+    };
+    back.addEventListener("click", api.close);
+    sheet.querySelector(".x").addEventListener("click", api.close);
+    var grab = sheet.querySelector(".grab"), start = null, t0, base;
+    grab.addEventListener("pointerdown", function (e) {
+      if (e.target.closest(".x")) return;
+      start = e.clientY; t0 = Date.now(); base = sy;
+      grab.setPointerCapture(e.pointerId); sheet.classList.add("drag");
+    });
+    grab.addEventListener("pointermove", function (e) {
+      if (start == null) return;
+      var y = base + e.clientY - start;
+      place(y < 0 ? y / 3 : y);
+    });
+    function release(e) {
+      if (start == null) return;
+      var dy = e.clientY - start, v = dy / Math.max(1, Date.now() - t0), gap = rest();
+      start = null; sheet.classList.remove("drag");
+      if (dy > 0 && (v > 0.6 || sy > gap + 110)) return api.close();
+      if (dy < 0 && (v < -0.4 || sy < gap / 2)) return place(0);
+      place(sy < gap / 2 ? 0 : gap);
     }
-    sheet.querySelector("h3").textContent = title;
-    var body = sheet.querySelector(".sheet-body");
-    body.innerHTML = html; body.scrollTop = 0;
-    wireCopy(body);
+    grab.addEventListener("pointerup", release);
+    grab.addEventListener("pointercancel", release);
+    return api;
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && open.length) open[open.length - 1].close(); });
+  function wireBody(body) {
     body.querySelectorAll("[data-msg]").forEach(function (b) {
       b.addEventListener("click", function () {
         var sw = b.querySelector(".switch");
@@ -196,18 +216,39 @@
         toast(b.dataset.msg);
       });
     });
-    sheet.classList.add("drag"); place(sheet.offsetHeight); sheet.offsetHeight;
-    sheet.classList.remove("drag");
-    home.classList.add("sheet-on"); page.style.overflow = "hidden";
-    requestAnimationFrame(function () { place(rest()); });
+    body.querySelectorAll("[data-receipt]").forEach(function (b) { b.addEventListener("click", getReceipt); });
   }
-  function rest() { return Math.round(sheet.offsetHeight * 0.1); }
-  function place(y) { sy = y; sheet.style.transform = "translateY(" + y + "px)"; if (back) back.style.opacity = Math.max(0, Math.min(1, 1 - y / sheet.offsetHeight)); }
-  function closeSheet() {
-    if (!sheet || !home.classList.contains("sheet-on")) return;
-    home.classList.remove("sheet-on"); page.style.overflow = "";
-    if (sheetClose) { var cb = sheetClose; sheetClose = null; cb(); }
-    place(sheet.offsetHeight + 20);
+  var mainSheet, receiptSheet;
+  function openSheet(title, html, cb) { mainSheet = mainSheet || makeSheet(""); mainSheet.open(title, html, cb); }
+  function closeSheet() { if (mainSheet) mainSheet.close(); }
+
+  // Receipt: wifi loader with the plane circling, then a shorter sheet on top
+  var lastTrip, loader;
+  function getReceipt() {
+    if (!loader) {
+      loader = document.createElement("div"); loader.className = "rc-load";
+      loader.innerHTML = '<div class="rc-stage"><svg class="rc-wifi" viewBox="0 0 100 100"><path d="M14 46a52 52 0 0 1 72 0M26 58a35 35 0 0 1 48 0M38 70a18 18 0 0 1 24 0"/><circle cx="50" cy="80" r="6"/></svg>' +
+        '<div class="rc-orbit"><svg viewBox="-180 -180 360 360"><path d="M0 -172C14 -172 22 -150 22 -120L22 -28 134 60Q140 66 135 78L22 38 22 112 68 146Q72 152 66 162L14 140Q8 175 0 178-8 175-14 140L-66 162Q-72 152-68 146L-22 112-22 38-135 78Q-140 66-134 60L-22-28-22-120C-22-150-14-172 0-172Z"/></svg></div></div><p>Generating receipt…</p>';
+      home.appendChild(loader);
+    }
+    loader.classList.remove("out"); loader.classList.add("on");
+    setTimeout(function () {
+      loader.classList.add("out");
+      receiptSheet = receiptSheet || makeSheet("short");
+      receiptSheet.open("Receipt", receiptHtml());
+      setTimeout(function () { loader.classList.remove("on", "out"); }, 350);
+    }, 2600);
+  }
+  function receiptHtml() {
+    var r = lastTrip[0], day = lastTrip[1], trip = lastTrip[2], x = lastTrip[3] || {};
+    var total = Number(String(r[10]).replace(/[^\d]/g, "")) || 0, base = Math.round(total * 0.8 / 50) * 50, tax = Math.round(total * 0.15 / 50) * 50;
+    function n(v) { return "₦" + v.toLocaleString("en-NG"); }
+    function row(a, b) { return '<div><span>' + a + '</span><b>' + b + '</b></div>'; }
+    return '<div class="rc">' +
+      '<div class="rc-top"><span class="rc-paid">✓ Paid</span><strong>' + r[10] + '</strong><small>' + r[0] + ' → ' + r[3] + ' · ' + day + '</small></div>' +
+      '<div class="rc-rows">' + row("Receipt no.", "RC-" + (x.code || "WF7K2Q")) + row("Passenger", "Fortune") + row("Flight", r[9] + " · " + r[7]) + row("Seat", trip.seat + " · Economy") + row("Payment", "Card •••• 4417") + '</div>' +
+      '<div class="rc-rows rc-sum">' + row("Base fare", n(base)) + row("Taxes & charges", n(tax)) + row("Service fee", n(total - base - tax)) + '<div class="rc-total"><span>Total paid</span><b>' + r[10] + '</b></div></div></div>' +
+      '<div class="sheet-actions"><button type="button" class="ghost" data-msg="Receipt shared">Share</button><button type="button" class="solid" data-msg="Receipt downloaded">Download PDF</button></div>';
   }
 
   // Notifications side panel (80% width, slides in from the right)
@@ -294,6 +335,7 @@
   // Full trip details for the sheet
   function tripSheet(r, day, trip, extra) {
     extra = extra || {};
+    lastTrip = [r, day, trip, extra];
     function row(label, value) { return '<div><small>' + label + '</small><b>' + value + '</b></div>'; }
     var done = trip.label === "Flown" ? 4 : 1;
     return '<div class="trip-sheet">' + card(r, day, trip) + '</div>' +
@@ -301,7 +343,7 @@
       '<div class="sheet-grid">' + row("Date", day) + row("Status", trip.label) + row("Terminal", r[11]) + row("Gate", extra.gate || "TBA") +
       row("Boarding", extra.boarding || "TBA") + row("Seat", trip.seat) + row("Class", "Economy") + row("Baggage", "23 kg") +
       '<div><small>Booking code</small>' + copyButton(extra.code || "WF7K2Q", "Copy booking code") + '</div>' + row("Airline", r[7]) + '</div>' +
-      '<div class="sheet-actions"><button type="button" class="ghost">Manage booking</button><button type="button" class="solid">' + (trip.label === "Flown" ? "Get receipt" : "Check in") + '</button></div>';
+      '<div class="sheet-actions"><button type="button" class="ghost" data-msg="Opening booking">Manage booking</button>' + (trip.label === "Flown" ? '<button type="button" class="solid" data-receipt>Get receipt</button>' : '<button type="button" class="solid" data-msg="Check-in opens 24h before departure">Check in</button>') + '</div>';
   }
 
   window.WiflyApp = { routes: routes, card: card, copyButton: copyButton, day: dayFromToday, wireCards: wireCards, wireCopy: wireCopy, toast: toast, sheet: openSheet, closeSheet: closeSheet, tripSheet: tripSheet };
