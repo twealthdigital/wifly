@@ -125,3 +125,19 @@ html, body { background: #f2f4fa; }
 
 /* Destination arrow sits before the first letter */
 .end .pick::after { order: -1; margin: -3px 2px 0 0; }
+
+/* Section heading with See more */
+.head { display: flex; align-items: center; justify-content: space-between; margin: 26px 20px 12px; }
+.home .head h2 { margin: 0; }
+.home .more { font-size: 13.5px; font-weight: 600; color: var(--blue); padding: 6px 0; transition: color .3s; }
+.home.washed .more { color: #fff; }
+
+/* Travel services */
+.services { margin: 18px 16px 0; padding: 18px 12px 14px; background: #fff; border-radius: 24px; box-shadow: 0 14px 34px rgba(10,22,51,.16); color: var(--navy); }
+.services h3 { font-size: 17px; padding: 0 6px; }
+.services p { font-size: 12.5px; color: var(--muted); padding: 2px 6px 14px; }
+.services > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.home .services button { display: grid; justify-items: center; align-content: start; gap: 8px; font-size: 12px; font-weight: 600; transition: transform .15s; }
+.home .services button:active { transform: scale(.94); }
+.services span { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 18px; background: #f2f4fa; }
+.services svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

@@ -48,8 +48,19 @@
       <button type="button" class="go" id="go"><span class="go-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>Search flights</span><span class="spin" aria-hidden="true"></span></button>
     </section>
 
-    <h2>Popular routes</h2>
+    <div class="head"><h2>Popular routes</h2><button type="button" class="more">See more</button></div>
     <div class="flights" id="flights"></div>
+
+    <section class="services" aria-labelledby="services-title">
+      <h3 id="services-title">Travel services</h3>
+      <p>Everything you need before you fly</p>
+      <div>
+      <button type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l3 3 5-6"/></svg></span>Check in</button>
+      <button type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="12" rx="2"/><path d="M9 8V5h6v3M9 12v4M15 12v4"/></svg></span>Baggage</button>
+      <button type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v9a2 2 0 0 0 2 2h8v5M7 20h4"/><path d="M11 11h6"/></svg></span>Seats</button>
+      <button type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>Flight status</button>
+      </div>
+    </section>
   </div>
   <p class="toast" id="toast" role="status"></p>
   <nav class="dock" aria-label="Main">

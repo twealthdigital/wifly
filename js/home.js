@@ -88,7 +88,7 @@
   var day = new Date().toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
   var copyIcon = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg>';
   var curve = "M6 40Q60 -6 114 40";
-  $("flights").innerHTML = routes.map(function (r) {
+  $("flights").innerHTML = routes.slice(0, 1).map(function (r) {
     return '<article class="flight" tabindex="0" data-from="' + r[0] + '" data-to="' + r[3] + '">' +
       '<div class="times"><div><small>' + r[1] + " (" + r[0] + ')</small><b>' + r[2] + '</b><small>' + day + '</small></div>' +
       '<div class="arc"><svg viewBox="0 0 120 44" aria-hidden="true"><path d="' + curve + '"/><path class="fill" pathLength="100" d="' + curve + '"/></svg><small>' + r[6] + '</small></div>' +
