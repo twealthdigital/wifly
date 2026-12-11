@@ -276,6 +276,7 @@
       loader.classList.add("out");
       receiptSheet = receiptSheet || makeSheet("short");
       receiptSheet.open("Receipt", receiptHtml());
+      printReceipt();
       setTimeout(function () {
         cancelAnimationFrame(flying);
         clearTimeout(wait);
@@ -284,16 +285,35 @@
       }, 350);
     }, 4400);
   }
+  // The paper comes out of the printer in short jerks, lifts off, then the buttons replace the printer
+  function printReceipt() {
+    var all = home.querySelectorAll(".pr"), pr = all[all.length - 1];
+    var paper = pr.querySelector(".rc"), scroller = pr.closest(".sheet-body");
+    if (window.Wifly && window.Wifly.reducedMotion) { pr.classList.add("lifted", "done"); return; }
+    var feeds = [7, 12, 20, 27, 36, 43, 52, 61, 68, 77, 85, 93, 100], i = 0;
+    function feed() {
+      if (!pr.isConnected) return;
+      scroller.scrollTop = scroller.scrollHeight;   // keep the printer in view on small phones
+      pr.classList.add("feeding");
+      paper.style.transform = "translateY(" + (100 - feeds[i]) + "%)";
+      setTimeout(function () { pr.classList.remove("feeding"); }, 110);
+      if (++i < feeds.length) return setTimeout(feed, i % 4 === 0 ? 420 : 250);
+      setTimeout(function () { paper.style.transform = ""; pr.classList.add("lifted"); }, 500);
+      setTimeout(function () { pr.classList.add("done"); }, 1200);
+    }
+    setTimeout(feed, 650);
+  }
   function receiptHtml() {
     var r = lastTrip[0], day = lastTrip[1], trip = lastTrip[2], x = lastTrip[3] || {};
     var total = Number(String(r[10]).replace(/[^\d]/g, "")) || 0, base = Math.round(total * 0.8 / 50) * 50, tax = Math.round(total * 0.15 / 50) * 50;
     function n(v) { return "₦" + v.toLocaleString("en-NG"); }
     function row(a, b) { return '<div><span>' + a + '</span><b>' + b + '</b></div>'; }
-    return '<div class="rc">' +
+    return '<div class="pr"><div class="pr-window"><div class="rc">' +
       '<div class="rc-top"><span class="rc-paid">✓ Paid</span><strong>' + r[10] + '</strong><small>' + r[0] + ' → ' + r[3] + ' · ' + day + '</small></div>' +
       '<div class="rc-rows">' + row("Receipt no.", "RC-" + (x.code || "WF7K2Q")) + row("Passenger", "Fortune") + row("Flight", r[9] + " · " + r[7]) + row("Seat", trip.seat + " · Economy") + row("Payment", "Card •••• 4417") + '</div>' +
-      '<div class="rc-rows rc-sum">' + row("Base fare", n(base)) + row("Taxes & charges", n(tax)) + row("Service fee", n(total - base - tax)) + '<div class="rc-total"><span>Total paid</span><b>' + r[10] + '</b></div></div></div>' +
-      '<div class="sheet-actions"><button type="button" class="ghost" data-msg="Receipt shared">Share</button><button type="button" class="solid" data-msg="Receipt downloaded">Download PDF</button></div>';
+      '<div class="rc-rows rc-sum">' + row("Base fare", n(base)) + row("Taxes & charges", n(tax)) + row("Service fee", n(total - base - tax)) + '<div class="rc-total"><span>Total paid</span><b>' + r[10] + '</b></div></div></div></div>' +
+      '<div class="pr-dock"><div class="printer" aria-hidden="true"><span class="pr-slot"></span><span class="pr-brand">wifly</span><span class="pr-led"></span><span class="pr-vent"></span></div>' +
+      '<div class="sheet-actions"><button type="button" class="ghost" data-msg="Receipt shared">Share</button><button type="button" class="solid" data-msg="Receipt downloaded">Download</button></div></div></div>';
   }
 
   // Notifications side panel (80% width, slides in from the right)

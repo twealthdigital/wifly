@@ -346,3 +346,19 @@ a.more { text-decoration: none; }
 .rc-sum { border-top: 2px dashed #dde2ee; }
 .rc-total { padding-top: 12px; border-top: 1px solid var(--line); font-size: 16px !important; }
 .rc-total span { color: var(--navy) !important; font-weight: 700; }
+
+/* Receipt printer */
+.pr-window { overflow: hidden; padding-top: 18px; margin-top: -4px; }
+.pr .rc { transform: translateY(100%); transition: transform .09s linear; }
+.pr.lifted .rc { transform: translateY(-14px); transition: transform .6s cubic-bezier(.3,.9,.3,1); }
+.pr-dock { position: relative; height: 82px; }
+.printer { position: absolute; left: -4px; right: -4px; top: -4px; height: 70px; border-radius: 14px 14px 30px 30px; background: linear-gradient(#fff, #dfe4f0); border: 1.5px solid #c9d0e0; box-shadow: 0 10px 22px rgba(10,22,51,.2); transition: opacity .5s, transform .5s; }
+.pr-slot { position: absolute; left: 12px; right: 12px; top: 0; height: 8px; border-radius: 0 0 8px 8px; background: var(--navy); }
+.pr-brand { position: absolute; left: 20px; top: 24px; font-size: 13px; font-weight: 700; color: var(--navy); }
+.pr-led { position: absolute; right: 22px; top: 28px; width: 8px; height: 8px; border-radius: 50%; background: #22b573; }
+.pr-vent { position: absolute; left: 22px; right: 22px; bottom: 9px; height: 13px; background: repeating-linear-gradient(#b9c1d6 0 2px, transparent 2px 5px); border-radius: 0 0 14px 14px; }
+.pr.feeding .printer { transform: translateY(1.5px); transition: none; }
+.pr.feeding .pr-led { background: #8ea2ff; }
+.pr .sheet-actions { position: absolute; left: 0; right: 0; top: 6px; margin: 0; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .4s, transform .4s, visibility 0s .4s; }
+.pr.done .printer { opacity: 0; transform: translateY(14px); pointer-events: none; }
+.pr.done .sheet-actions { opacity: 1; visibility: visible; transform: none; transition: opacity .4s .35s, transform .4s .35s, visibility 0s .35s; }
