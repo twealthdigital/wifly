@@ -101,9 +101,10 @@ html, body { background: #f2f4fa; }
 .menu { transform-origin: top; transition: max-height .35s cubic-bezier(.22,1,.36,1), opacity .25s, transform .35s cubic-bezier(.22,1,.36,1), padding .35s, visibility 0s; }
 .menu[hidden] { display: block; visibility: hidden; max-height: 0; padding-top: 0; padding-bottom: 0; overflow: hidden; opacity: 0; transform: translateY(-8px) scaleY(.92); transition: max-height .25s, opacity .2s, transform .25s, padding .25s, visibility 0s .25s; }
 
-/* Navy wash that grows from the hero down the page while scrolling */
+/* The curved navy shape behind the search card stretches down and fades while scrolling */
 .page { position: relative; z-index: 1; }
-.wash { position: absolute; top: 0; left: 0; right: 0; height: 0; opacity: 0; pointer-events: none; background: linear-gradient(rgba(20,44,124,.98) 0%, rgba(15,34,102,.9) 55%, rgba(10,26,80,0) 100%); }
+.top { background: none; will-change: opacity, transform; }
+.wash { position: absolute; top: 0; left: 0; right: 0; max-width: 560px; margin: 0 auto; border-radius: 0 0 40px 40px; pointer-events: none; background: linear-gradient(#142c7c 0, #0f2266 220px, rgba(10,26,80,var(--end, 1)) 100%); }
 .home h2 { transition: color .3s; }
 .home.washed h2 { color: #fff; }
 .flight { border: 1px solid rgba(255,255,255,.16); }
@@ -121,3 +122,6 @@ html, body { background: #f2f4fa; }
 .home .copy.done { color: #8ff0b8; }
 .copy { justify-content: flex-end; min-width: 100px; }
 @media (prefers-reduced-motion: reduce) { .menu, .dock::before { transition: none; } }
+
+/* Destination arrow sits before the first letter */
+.end .pick::after { order: -1; margin: -3px 2px 0 0; }

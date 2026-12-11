@@ -153,15 +153,21 @@
     });
   });
 
-  // The navy hero stretches down over the page as you scroll
+  // The curved navy shape comes down as you scroll, while the greeting fades away
   var page = document.querySelector(".page"), wash = $("wash"), hero = document.querySelector(".top");
-  page.addEventListener("scroll", function () {
-    var p = Math.min(1, page.scrollTop / Math.max(1, Math.min(300, page.scrollHeight - page.clientHeight)));
-    var from = hero.offsetHeight, to = page.clientHeight * 1.35;
-    wash.style.height = from + (to - from) * p + "px";
-    wash.style.opacity = Math.min(1, p * 2.5);
-    home.classList.toggle("washed", p > 0.45);
-  }, { passive: true });
+  var heading = document.querySelector(".home h2");
+  function stretch() {
+    var y = page.scrollTop;
+    var height = Math.min(page.clientHeight * 1.2, hero.offsetHeight + y * 2);
+    wash.style.height = height + "px";
+    wash.style.setProperty("--end", 1 - Math.min(1, y / 300) * 0.6);
+    hero.style.opacity = Math.max(0, 1 - y / 100);
+    hero.style.transform = "translateY(" + Math.min(y, 100) * 0.3 + "px)";
+    home.classList.toggle("washed", heading.getBoundingClientRect().top < height - 50);
+  }
+  page.addEventListener("scroll", stretch, { passive: true });
+  window.addEventListener("resize", stretch);
+  stretch();
 
   // Clipboard, with a fallback for previews that block the modern API
   function copyText(text) {
