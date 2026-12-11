@@ -64,3 +64,13 @@
   from { opacity: 0.14; }
   to   { opacity: 1; }
 }
+
+/* Leaving: logo lifts away before the auth page rises in */
+.logo-mount {
+  transition: transform 0.5s cubic-bezier(0.55, 0, 0.7, 0.2), opacity 0.5s ease;
+}
+
+.leaving .logo-mount {
+  transform: translateY(-14vh) scale(0.86);
+  opacity: 0;
+}

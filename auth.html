@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1633">
+  <title>wifly | Sign in</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <main class="screen auth" id="auth">
+    <div class="auth-column">
+
+      <section class="hero" aria-hidden="true">
+        <img class="hero-img" src="assets/auth-hero.png" alt="">
+      </section>
+
+      <section class="sheet" aria-labelledby="auth-title">
+        <span class="grab" aria-hidden="true"></span>
+
+        <h1 class="title rise" id="auth-title">Welcome back</h1>
+        <p class="subtitle rise">Your trips and boarding passes are waiting.</p>
+
+        <form class="form" id="login-form" novalidate>
+          <div class="rise">
+            <label class="field" for="email">
+              <span class="icon" data-icon="mail"></span>
+              <input id="email" name="email" type="email" inputmode="email"
+                     autocomplete="email" placeholder="Enter your email" required>
+            </label>
+            <p class="error" id="email-error" role="alert"></p>
+          </div>
+
+          <div class="rise">
+            <label class="field" for="password">
+              <span class="icon" data-icon="lock"></span>
+              <input id="password" name="password" type="password"
+                     autocomplete="current-password" placeholder="Enter your password" required>
+              <button class="eye" id="toggle-password" type="button" aria-label="Show password"></button>
+            </label>
+            <p class="error" id="password-error" role="alert"></p>
+          </div>
+
+          <div class="row rise">
+            <label class="check">
+              <input type="checkbox" id="remember" name="remember" checked>
+              <span class="box" aria-hidden="true"></span>
+              <span>Remember me</span>
+            </label>
+            <a class="link" href="#">Forgot password?</a>
+          </div>
+
+          <button class="btn primary rise" id="login-btn" type="submit">
+            <span class="btn-label">Login</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+
+          <p class="note" id="form-note" role="status"></p>
+        </form>
+
+        <div class="divider rise"><span>or continue with</span></div>
+
+        <button class="btn ghost rise" id="google-btn" type="button">
+          <span class="icon" data-icon="google"></span>
+          <span>Google</span>
+        </button>
+
+        <p class="switch rise">Don't have an account? <a class="link strong" href="#">Create an account</a></p>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="js/components/icons.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

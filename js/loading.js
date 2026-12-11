@@ -87,6 +87,13 @@
     plane.style.opacity = 1;
     bringToFront();
     splash.dispatchEvent(new CustomEvent("wifly:logo-ready", { bubbles: true }));
+    setTimeout(goToAuth, 1000);
+  }
+
+  // Lift the logo away, then open the auth page
+  function goToAuth() {
+    splash.classList.add("leaving");
+    setTimeout(function () { window.location.href = "auth.html"; }, 500);
   }
 
   if (window.Wifly && window.Wifly.reducedMotion) {
