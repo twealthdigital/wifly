@@ -3,23 +3,57 @@
   var root = document.documentElement;
   var vv = window.visualViewport;
   var baseHeight = vv ? vv.height : window.innerHeight;
+  var overlayKb = 0; // keyboard height we assume when the browser does not resize for it
 
-  function isTyping() {
+  var touchDevice =
+    window.matchMedia("(pointer: coarse)").matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+  function typingField() {
     var el = document.activeElement;
-    return !!el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) && el.type !== "checkbox";
+    var ok = !!el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) && el.type !== "checkbox";
+    return ok ? el : null;
   }
 
-  // Track the visible area so the layout sits above the on screen keyboard
+  // Keep the layout inside the area the keyboard leaves free
   function syncViewport() {
-    var h = vv ? vv.height : window.innerHeight;
+    var raw = vv ? vv.height : window.innerHeight;
     var top = vv ? vv.offsetTop : 0;
+    var typing = !!typingField();
 
-    if (!isTyping() && h >= baseHeight - 80) baseHeight = h; // keep the baseline fresh
-    var keyboardOpen = isTyping() && h < baseHeight - 120;
+    if (!typing && raw >= baseHeight - 80) baseHeight = raw;
 
-    root.style.setProperty("--app-height", Math.round(h) + "px");
+    var shrunk = typing && raw < baseHeight - 120; // the browser resized for the keyboard
+    if (shrunk) overlayKb = 0;
+    if (!typing) overlayKb = 0;
+
+    var height = raw - overlayKb;
+    root.style.setProperty("--app-height", Math.round(height) + "px");
     root.style.setProperty("--vv-top", Math.round(top) + "px");
-    root.classList.toggle("kb-open", keyboardOpen);
+    root.classList.toggle("kb-open", shrunk || overlayKb > 0);
+  }
+
+  // Some webviews and simulators draw the keyboard over the page without resizing it
+  function checkOverlay() {
+    var raw = vv ? vv.height : window.innerHeight;
+    if (!typingField() || !touchDevice) return;
+    if (raw < baseHeight - 120) return; // real resize, already handled
+    overlayKb = Math.max(260, Math.round(baseHeight * 0.41));
+    syncViewport();
+    keepFieldVisible();
+  }
+
+  function keepFieldVisible() {
+    var el = typingField();
+    var sheet = document.querySelector(".sheet");
+    var field = el && el.closest(".field");
+    if (!field || !sheet) return;
+    var f = field.getBoundingClientRect();
+    var s = sheet.getBoundingClientRect();
+    var visibleTop = Math.max(s.top, 0);
+    var visibleBottom = Math.min(s.bottom, window.innerHeight - overlayKb);
+    var target = visibleTop + (visibleBottom - visibleTop) * 0.4;
+    var delta = f.top + f.height / 2 - target;
+    if (Math.abs(delta) > 4) sheet.scrollBy({ top: delta, behavior: "smooth" });
   }
 
   syncViewport();
@@ -33,19 +67,12 @@
     setTimeout(syncViewport, 300);
   });
 
-  // Bring the field being typed in to the middle of the visible area
-  document.addEventListener("focusin", function (e) {
-    var el = e.target;
+  document.addEventListener("focusin", function () {
     syncViewport();
-    var target = el.closest ? el.closest(".field") : null;
-    if (!target) return;
-    [120, 380].forEach(function (delay) {
-      setTimeout(function () {
-        if (document.activeElement === el) {
-          target.scrollIntoView({ block: "center", behavior: "smooth" });
-        }
-      }, delay);
-    });
+    // Give a real keyboard time to resize the page, then fall back to the overlay estimate
+    setTimeout(checkOverlay, 350);
+    setTimeout(keepFieldVisible, 120);
+    setTimeout(keepFieldVisible, 600);
   });
   document.addEventListener("focusout", function () { setTimeout(syncViewport, 150); });
 
